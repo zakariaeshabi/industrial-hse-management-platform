@@ -2,6 +2,11 @@ import 'dotenv/config'
 import { z } from 'zod'
 
 const envSchema = z.object({
+
+    JWT_ACCESS_SECRET: z.string().min(64),
+JWT_ACCESS_EXPIRES_MINUTES: z.coerce.number().int().positive().default(15),
+REFRESH_TOKEN_EXPIRES_DAYS: z.coerce.number().int().positive().default(7),
+
   NODE_ENV: z
     .enum(['development', 'test', 'production'])
     .default('development'),
