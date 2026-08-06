@@ -1,3 +1,5 @@
+import { userRouter } from './routes/user.routes'
+
 import cors from 'cors'
 import express from 'express'
 import { rateLimit } from 'express-rate-limit'
@@ -46,6 +48,8 @@ app.get('/api/v1', (_request, response) => {
 
 app.use('/api/v1/auth', authRouter)
 app.use('/api/v1/health', healthRouter)
+app.use('/api/v1/users', userRouter)
+
 
 // Ces deux gestionnaires doivent toujours rester à la fin.
 app.use(notFoundHandler)
