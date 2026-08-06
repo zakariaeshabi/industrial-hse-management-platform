@@ -1,5 +1,4 @@
-import { userRouter } from './routes/user.routes'
-
+import cookieParser from 'cookie-parser'
 import cors from 'cors'
 import express from 'express'
 import { rateLimit } from 'express-rate-limit'
@@ -12,6 +11,7 @@ import {
 } from './middlewares/errorHandler'
 import { authRouter } from './routes/auth.routes'
 import { healthRouter } from './routes/health.routes'
+import { userRouter } from './routes/user.routes'
 
 export const app = express()
 
@@ -37,6 +37,7 @@ app.use(
 
 app.use(express.json({ limit: '1mb' }))
 app.use(express.urlencoded({ extended: true, limit: '1mb' }))
+app.use(cookieParser())
 
 app.get('/api/v1', (_request, response) => {
   response.status(200).json({
@@ -50,7 +51,6 @@ app.use('/api/v1/auth', authRouter)
 app.use('/api/v1/health', healthRouter)
 app.use('/api/v1/users', userRouter)
 
-
-// Ces deux gestionnaires doivent toujours rester à la fin.
+// Ces gestionnaires doivent toujours rester à la fin.
 app.use(notFoundHandler)
 app.use(errorHandler)

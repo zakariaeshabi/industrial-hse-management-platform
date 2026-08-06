@@ -1,9 +1,10 @@
 import bcrypt from 'bcryptjs'
-import { sign } from 'jsonwebtoken'
 import type { RowDataPacket } from 'mysql2'
-
+import {
+  accessTokenExpiresInSeconds,
+  createAccessToken,
+} from './token.service'
 import { databasePool } from '../config/database'
-import { env } from '../config/env'
 import { AppError } from '../middlewares/errorHandler'
 
 interface LoginCredentials {
@@ -137,20 +138,12 @@ export async function authenticateUser(
     (permission) => permission.code,
   )
 
-  const expiresIn = env.JWT_ACCESS_EXPIRES_MINUTES * 60
+ const expiresIn = accessTokenExpiresInSeconds
 
-  const accessToken = sign(
-    {
-      role: user.role_code,
-    },
-    env.JWT_ACCESS_SECRET,
-    {
-      subject: String(user.id),
-      expiresIn,
-      issuer: 'hse-jfc2-api',
-      audience: 'hse-jfc2-web',
-    },
-  )
+const accessToken = createAccessToken(
+  user.id,
+  user.role_code,
+)
 
   return {
     accessToken,
