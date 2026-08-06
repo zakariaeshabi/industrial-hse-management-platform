@@ -117,3 +117,26 @@ export type ListUsersQuery = z.infer<
 export type CreateUserBody = z.infer<
   typeof createUserSchema
 >
+
+export const userIdParamsSchema = z
+  .object({
+    userId: z.coerce
+      .number()
+      .int()
+      .positive(),
+  })
+  .strict()
+
+export const updateUserStatusSchema = z
+  .object({
+    isActive: z.boolean(),
+  })
+  .strict()
+
+export type UserIdParams = z.infer<
+  typeof userIdParamsSchema
+>
+
+export type UpdateUserStatusBody = z.infer<
+  typeof updateUserStatusSchema
+>

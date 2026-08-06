@@ -50,3 +50,26 @@ export const validateQuery =
     response.locals.validatedQuery = result.data
     next()
   }
+
+  export const validateParams =
+  (schema: ZodType) =>
+  (
+    request: Request,
+    response: Response,
+    next: NextFunction,
+  ): void => {
+    const result = schema.safeParse(request.params)
+
+    if (!result.success) {
+      response.status(422).json({
+        success: false,
+        message: 'Les paramètres de la route sont invalides.',
+        errors: z.flattenError(result.error).fieldErrors,
+      })
+
+      return
+    }
+
+    response.locals.validatedParams = result.data
+    next()
+  }
