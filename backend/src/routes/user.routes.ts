@@ -1,17 +1,34 @@
 import { Router } from 'express'
 
-import { listUsersController } from '../controllers/user.controller'
+import {
+  createUserController,
+  listUsersController,
+} from '../controllers/user.controller'
 import { authenticateAccessToken } from '../middlewares/authenticate'
 import { requirePermission } from '../middlewares/authorize'
-import { validateQuery } from '../middlewares/validateRequest'
-import { listUsersQuerySchema } from '../validators/user.validator'
+import {
+  validateBody,
+  validateQuery,
+} from '../middlewares/validateRequest'
+import {
+  createUserSchema,
+  listUsersQuerySchema,
+} from '../validators/user.validator'
 
 export const userRouter = Router()
 
+userRouter.use(authenticateAccessToken)
+
 userRouter.get(
   '/',
-  authenticateAccessToken,
   requirePermission('users.view'),
   validateQuery(listUsersQuerySchema),
   listUsersController,
+)
+
+userRouter.post(
+  '/',
+  requirePermission('users.create'),
+  validateBody(createUserSchema),
+  createUserController,
 )
