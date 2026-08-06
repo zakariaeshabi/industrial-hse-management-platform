@@ -8,6 +8,7 @@ import {
   errorHandler,
   notFoundHandler,
 } from './middlewares/errorHandler'
+import { authRouter } from './routes/auth.routes'
 import { healthRouter } from './routes/health.routes'
 
 export const app = express()
@@ -43,7 +44,9 @@ app.get('/api/v1', (_request, response) => {
   })
 })
 
+app.use('/api/v1/auth', authRouter)
 app.use('/api/v1/health', healthRouter)
 
+// Ces deux gestionnaires doivent toujours rester à la fin.
 app.use(notFoundHandler)
 app.use(errorHandler)

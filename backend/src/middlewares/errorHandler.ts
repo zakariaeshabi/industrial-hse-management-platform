@@ -5,6 +5,17 @@ import type {
 
 import { env } from '../config/env'
 
+export class AppError extends Error {
+  constructor(
+    public readonly statusCode: number,
+    message: string,
+    public readonly code?: string,
+  ) {
+    super(message)
+    this.name = 'AppError'
+  }
+}
+
 export const notFoundHandler: RequestHandler = (
   request,
   response,
@@ -21,6 +32,16 @@ export const errorHandler: ErrorRequestHandler = (
   response,
   _next,
 ) => {
+  if (error instanceof AppError) {
+    response.status(error.statusCode).json({
+      success: false,
+      message: error.message,
+      ...(error.code ? { code: error.code } : {}),
+    })
+
+    return
+  }
+
   const details =
     error instanceof Error
       ? error.message
