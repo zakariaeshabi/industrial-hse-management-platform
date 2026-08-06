@@ -1,6 +1,10 @@
 import { Router } from 'express'
 
-import { loginController } from '../controllers/auth.controller'
+import {
+  getCurrentUserController,
+  loginController,
+} from '../controllers/auth.controller'
+import { authenticateAccessToken } from '../middlewares/authenticate'
 import { validateBody } from '../middlewares/validateRequest'
 import { loginSchema } from '../validators/auth.validator'
 
@@ -10,4 +14,10 @@ authRouter.post(
   '/login',
   validateBody(loginSchema),
   loginController,
+)
+
+authRouter.get(
+  '/me',
+  authenticateAccessToken,
+  getCurrentUserController,
 )
