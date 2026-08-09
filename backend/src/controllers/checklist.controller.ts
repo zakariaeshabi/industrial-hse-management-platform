@@ -3,7 +3,7 @@ import type {
   Request,
   Response,
 } from 'express'
-
+import { archiveChecklist } from '../services/archive-checklist.service'
 import { AppError } from '../middlewares/errorHandler'
 import { listChecklistCategories } from '../services/checklist-category.service'
 import { getChecklistDetail } from '../services/checklist-detail.service'
@@ -115,7 +115,30 @@ export async function publishChecklistController(
     next(error)
   }
 }
+export async function archiveChecklistController(
+  _request: Request,
+  response: Response,
+  next: NextFunction,
+): Promise<void> {
+  try {
+    const params =
+      response.locals.validatedParams as ChecklistIdParams
 
+    const checklist = await archiveChecklist(
+      params.checklistId,
+    )
+
+    response.status(200).json({
+      success: true,
+      message: 'Checklist archivée avec succès.',
+      data: {
+        checklist,
+      },
+    })
+  } catch (error) {
+    next(error)
+  }
+}
 export async function createChecklistController(
   request: Request<
     Record<string, never>,

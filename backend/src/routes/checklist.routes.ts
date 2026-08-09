@@ -1,6 +1,7 @@
 import { Router } from 'express'
 
 import {
+  archiveChecklistController,
   createChecklistController,
   getChecklistDetailController,
   listChecklistCategoriesController,
@@ -42,6 +43,13 @@ checklistRouter.patch(
   requirePermission('checklists.publish'),
   validateParams(checklistIdParamsSchema),
   publishChecklistController,
+)
+
+checklistRouter.patch(
+  '/:checklistId/archive',
+  requirePermission('checklists.archive'),
+  validateParams(checklistIdParamsSchema),
+  archiveChecklistController,
 )
 
 checklistRouter.get(
