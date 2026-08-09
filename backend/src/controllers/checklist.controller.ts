@@ -4,7 +4,14 @@ import type {
   Response,
 } from 'express'
 
+import { AppError } from '../middlewares/errorHandler'
 import { listChecklistCategories } from '../services/checklist-category.service'
+import { listChecklists } from '../services/checklist.service'
+import { createChecklist } from '../services/create-checklist.service'
+import type {
+  CreateChecklistBody,
+  ListChecklistsQuery,
+} from '../validators/checklist.validator'
 
 export async function listChecklistCategoriesController(
   _request: Request,
@@ -19,6 +26,63 @@ export async function listChecklistCategoriesController(
       success: true,
       data: {
         categories,
+      },
+    })
+  } catch (error) {
+    next(error)
+  }
+}
+
+export async function listChecklistsController(
+  _request: Request,
+  response: Response,
+  next: NextFunction,
+): Promise<void> {
+  try {
+    const filters =
+      response.locals.validatedQuery as ListChecklistsQuery
+
+    const result = await listChecklists(filters)
+
+    response.status(200).json({
+      success: true,
+      data: result,
+    })
+  } catch (error) {
+    next(error)
+  }
+}
+
+export async function createChecklistController(
+  request: Request<
+    Record<string, never>,
+    unknown,
+    CreateChecklistBody
+  >,
+  response: Response,
+  next: NextFunction,
+): Promise<void> {
+  try {
+    const creatorId = request.auth?.userId
+
+    if (!creatorId) {
+      throw new AppError(
+        401,
+        'Authentification requise.',
+        'AUTHENTICATION_REQUIRED',
+      )
+    }
+
+    const checklist = await createChecklist(
+      request.body,
+      creatorId,
+    )
+
+    response.status(201).json({
+      success: true,
+      message: 'Checklist créée avec succès.',
+      data: {
+        checklist,
       },
     })
   } catch (error) {

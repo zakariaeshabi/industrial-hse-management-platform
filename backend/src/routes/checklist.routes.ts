@@ -1,8 +1,20 @@
 import { Router } from 'express'
 
-import { listChecklistCategoriesController } from '../controllers/checklist.controller'
+import {
+  createChecklistController,
+  listChecklistCategoriesController,
+  listChecklistsController,
+} from '../controllers/checklist.controller'
 import { authenticateAccessToken } from '../middlewares/authenticate'
 import { requirePermission } from '../middlewares/authorize'
+import {
+  validateBody,
+  validateQuery,
+} from '../middlewares/validateRequest'
+import {
+  createChecklistSchema,
+  listChecklistsQuerySchema,
+} from '../validators/checklist.validator'
 
 export const checklistRouter = Router()
 
@@ -12,4 +24,18 @@ checklistRouter.get(
   '/categories',
   requirePermission('checklists.view'),
   listChecklistCategoriesController,
+)
+
+checklistRouter.get(
+  '/',
+  requirePermission('checklists.view'),
+  validateQuery(listChecklistsQuerySchema),
+  listChecklistsController,
+)
+
+checklistRouter.post(
+  '/',
+  requirePermission('checklists.create'),
+  validateBody(createChecklistSchema),
+  createChecklistController,
 )
