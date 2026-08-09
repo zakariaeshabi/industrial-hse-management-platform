@@ -222,3 +222,16 @@ export const createChecklistSchema = z
 export type CreateChecklistBody = z.infer<
   typeof createChecklistSchema
 >
+
+export const checklistIdParamsSchema = z
+  .object({
+    checklistId: z.coerce
+      .number()
+      .int()
+      .positive(),
+  })
+  .strict()
+
+export type ChecklistIdParams = z.infer<
+  typeof checklistIdParamsSchema
+>

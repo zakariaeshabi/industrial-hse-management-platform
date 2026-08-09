@@ -2,6 +2,7 @@ import { Router } from 'express'
 
 import {
   createChecklistController,
+  getChecklistDetailController,
   listChecklistCategoriesController,
   listChecklistsController,
 } from '../controllers/checklist.controller'
@@ -9,9 +10,11 @@ import { authenticateAccessToken } from '../middlewares/authenticate'
 import { requirePermission } from '../middlewares/authorize'
 import {
   validateBody,
+  validateParams,
   validateQuery,
 } from '../middlewares/validateRequest'
 import {
+  checklistIdParamsSchema,
   createChecklistSchema,
   listChecklistsQuerySchema,
 } from '../validators/checklist.validator'
@@ -31,6 +34,13 @@ checklistRouter.get(
   requirePermission('checklists.view'),
   validateQuery(listChecklistsQuerySchema),
   listChecklistsController,
+)
+
+checklistRouter.get(
+  '/:checklistId',
+  requirePermission('checklists.view'),
+  validateParams(checklistIdParamsSchema),
+  getChecklistDetailController,
 )
 
 checklistRouter.post(

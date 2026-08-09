@@ -6,9 +6,11 @@ import type {
 
 import { AppError } from '../middlewares/errorHandler'
 import { listChecklistCategories } from '../services/checklist-category.service'
+import { getChecklistDetail } from '../services/checklist-detail.service'
 import { listChecklists } from '../services/checklist.service'
 import { createChecklist } from '../services/create-checklist.service'
 import type {
+  ChecklistIdParams,
   CreateChecklistBody,
   ListChecklistsQuery,
 } from '../validators/checklist.validator'
@@ -47,6 +49,30 @@ export async function listChecklistsController(
     response.status(200).json({
       success: true,
       data: result,
+    })
+  } catch (error) {
+    next(error)
+  }
+}
+
+export async function getChecklistDetailController(
+  _request: Request,
+  response: Response,
+  next: NextFunction,
+): Promise<void> {
+  try {
+    const params =
+      response.locals.validatedParams as ChecklistIdParams
+
+    const checklist = await getChecklistDetail(
+      params.checklistId,
+    )
+
+    response.status(200).json({
+      success: true,
+      data: {
+        checklist,
+      },
     })
   } catch (error) {
     next(error)
