@@ -9,6 +9,7 @@ import { listChecklistCategories } from '../services/checklist-category.service'
 import { getChecklistDetail } from '../services/checklist-detail.service'
 import { listChecklists } from '../services/checklist.service'
 import { createChecklist } from '../services/create-checklist.service'
+import { publishChecklist } from '../services/publish-checklist.service'
 import type {
   ChecklistIdParams,
   CreateChecklistBody,
@@ -70,6 +71,42 @@ export async function getChecklistDetailController(
 
     response.status(200).json({
       success: true,
+      data: {
+        checklist,
+      },
+    })
+  } catch (error) {
+    next(error)
+  }
+}
+
+export async function publishChecklistController(
+  request: Request,
+  response: Response,
+  next: NextFunction,
+): Promise<void> {
+  try {
+    const params =
+      response.locals.validatedParams as ChecklistIdParams
+
+    const approvedBy = request.auth?.userId
+
+    if (!approvedBy) {
+      throw new AppError(
+        401,
+        'Authentification requise.',
+        'AUTHENTICATION_REQUIRED',
+      )
+    }
+
+    const checklist = await publishChecklist(
+      params.checklistId,
+      approvedBy,
+    )
+
+    response.status(200).json({
+      success: true,
+      message: 'Checklist publiée avec succès.',
       data: {
         checklist,
       },

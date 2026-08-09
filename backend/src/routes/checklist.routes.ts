@@ -5,6 +5,7 @@ import {
   getChecklistDetailController,
   listChecklistCategoriesController,
   listChecklistsController,
+  publishChecklistController,
 } from '../controllers/checklist.controller'
 import { authenticateAccessToken } from '../middlewares/authenticate'
 import { requirePermission } from '../middlewares/authorize'
@@ -34,6 +35,13 @@ checklistRouter.get(
   requirePermission('checklists.view'),
   validateQuery(listChecklistsQuerySchema),
   listChecklistsController,
+)
+
+checklistRouter.patch(
+  '/:checklistId/publish',
+  requirePermission('checklists.publish'),
+  validateParams(checklistIdParamsSchema),
+  publishChecklistController,
 )
 
 checklistRouter.get(
