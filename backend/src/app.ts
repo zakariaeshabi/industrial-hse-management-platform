@@ -3,6 +3,7 @@ import cors from 'cors'
 import express from 'express'
 import { rateLimit } from 'express-rate-limit'
 import helmet from 'helmet'
+import { checklistRouter } from './routes/checklist.routes'
 
 import { env } from './config/env'
 import {
@@ -50,7 +51,7 @@ app.get('/api/v1', (_request, response) => {
 app.use('/api/v1/auth', authRouter)
 app.use('/api/v1/health', healthRouter)
 app.use('/api/v1/users', userRouter)
-
+app.use('/api/v1/checklists', checklistRouter)
 // Ces gestionnaires doivent toujours rester à la fin.
 app.use(notFoundHandler)
 app.use(errorHandler)
