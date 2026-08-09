@@ -194,3 +194,33 @@ export type InspectionAnswerParams = z.infer<
 export type SaveInspectionAnswerBody = z.infer<
   typeof saveInspectionAnswerSchema
 >
+
+export const completeInspectionSchema = z
+  .object({
+    generalObservation: z
+      .string()
+      .trim()
+      .max(
+        10000,
+        'L’observation générale est trop longue.',
+      )
+      .optional(),
+
+    signatureName: z
+      .string()
+      .trim()
+      .min(
+        2,
+        'Le nom du signataire est obligatoire.',
+      )
+      .max(
+        200,
+        'Le nom du signataire est trop long.',
+      ),
+  })
+  .strict()
+
+export type CompleteInspectionBody = z.infer<
+  typeof completeInspectionSchema
+>
+

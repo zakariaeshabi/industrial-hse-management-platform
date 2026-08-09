@@ -5,11 +5,13 @@ import type {
 } from 'express'
 
 import { AppError } from '../middlewares/errorHandler'
+import { completeInspection } from '../services/complete-inspection.service'
 import { createInspection } from '../services/create-inspection.service'
 import { listInspections } from '../services/inspection.service'
 import { saveInspectionAnswer } from '../services/save-inspection-answer.service'
 import { startInspection } from '../services/start-inspection.service'
 import type {
+  CompleteInspectionBody,
   CreateInspectionBody,
   InspectionAnswerParams,
   InspectionIdParams,
@@ -121,6 +123,47 @@ export async function saveInspectionAnswerController(
       message: 'Réponse enregistrée avec succès.',
       data: {
         answer,
+      },
+    })
+  } catch (error) {
+    next(error)
+  }
+}
+
+export async function completeInspectionController(
+  request: Request<
+    Record<string, string>,
+    unknown,
+    CompleteInspectionBody
+  >,
+  response: Response,
+  next: NextFunction,
+): Promise<void> {
+  try {
+    const currentUserId = request.auth?.userId
+
+    if (!currentUserId) {
+      throw new AppError(
+        401,
+        'Authentification requise.',
+        'AUTHENTICATION_REQUIRED',
+      )
+    }
+
+    const params =
+      response.locals.validatedParams as InspectionIdParams
+
+    const inspection = await completeInspection(
+      params.inspectionId,
+      request.body,
+      currentUserId,
+    )
+
+    response.status(200).json({
+      success: true,
+      message: 'Inspection finalisée avec succès.',
+      data: {
+        inspection,
       },
     })
   } catch (error) {
