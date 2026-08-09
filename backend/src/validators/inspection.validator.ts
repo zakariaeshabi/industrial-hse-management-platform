@@ -64,3 +64,52 @@ export const createInspectionSchema = z
 export type CreateInspectionBody = z.infer<
   typeof createInspectionSchema
 >
+
+export const listInspectionsQuerySchema = z
+  .object({
+    page: z.coerce
+      .number()
+      .int()
+      .positive()
+      .default(1),
+
+    limit: z.coerce
+      .number()
+      .int()
+      .min(1)
+      .max(100)
+      .default(20),
+
+    search: z
+      .string()
+      .trim()
+      .max(100)
+      .optional(),
+
+    status: z
+      .enum([
+        'all',
+        'PLANNED',
+        'IN_PROGRESS',
+        'COMPLETED',
+        'CANCELLED',
+      ])
+      .default('all'),
+
+    siteId: z.coerce
+      .number()
+      .int()
+      .positive()
+      .optional(),
+
+    inspectorId: z.coerce
+      .number()
+      .int()
+      .positive()
+      .optional(),
+  })
+  .strict()
+
+export type ListInspectionsQuery = z.infer<
+  typeof listInspectionsQuerySchema
+>

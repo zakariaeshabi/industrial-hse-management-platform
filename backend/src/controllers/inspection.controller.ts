@@ -6,7 +6,44 @@ import type {
 
 import { AppError } from '../middlewares/errorHandler'
 import { createInspection } from '../services/create-inspection.service'
-import type { CreateInspectionBody } from '../validators/inspection.validator'
+import { listInspections } from '../services/inspection.service'
+import type {
+  CreateInspectionBody,
+  ListInspectionsQuery,
+} from '../validators/inspection.validator'
+
+export async function listInspectionsController(
+  request: Request,
+  response: Response,
+  next: NextFunction,
+): Promise<void> {
+  try {
+    const currentUserId = request.auth?.userId
+
+    if (!currentUserId) {
+      throw new AppError(
+        401,
+        'Authentification requise.',
+        'AUTHENTICATION_REQUIRED',
+      )
+    }
+
+    const filters =
+      response.locals.validatedQuery as ListInspectionsQuery
+
+    const result = await listInspections(
+      filters,
+      currentUserId,
+    )
+
+    response.status(200).json({
+      success: true,
+      data: result,
+    })
+  } catch (error) {
+    next(error)
+  }
+}
 
 export async function createInspectionController(
   request: Request<
