@@ -3,6 +3,7 @@ import { Router } from 'express'
 import {
   createInspectionController,
   listInspectionsController,
+  saveInspectionAnswerController,
   startInspectionController,
 } from '../controllers/inspection.controller'
 import { authenticateAccessToken } from '../middlewares/authenticate'
@@ -14,8 +15,10 @@ import {
 } from '../middlewares/validateRequest'
 import {
   createInspectionSchema,
+  inspectionAnswerParamsSchema,
   inspectionIdParamsSchema,
   listInspectionsQuerySchema,
+  saveInspectionAnswerSchema,
 } from '../validators/inspection.validator'
 
 export const inspectionRouter = Router()
@@ -34,6 +37,14 @@ inspectionRouter.patch(
   requirePermission('inspections.execute'),
   validateParams(inspectionIdParamsSchema),
   startInspectionController,
+)
+
+inspectionRouter.put(
+  '/:inspectionId/answers/:questionId',
+  requirePermission('inspections.execute'),
+  validateParams(inspectionAnswerParamsSchema),
+  validateBody(saveInspectionAnswerSchema),
+  saveInspectionAnswerController,
 )
 
 inspectionRouter.post(

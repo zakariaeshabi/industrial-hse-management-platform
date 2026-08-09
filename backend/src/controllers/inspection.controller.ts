@@ -7,11 +7,14 @@ import type {
 import { AppError } from '../middlewares/errorHandler'
 import { createInspection } from '../services/create-inspection.service'
 import { listInspections } from '../services/inspection.service'
+import { saveInspectionAnswer } from '../services/save-inspection-answer.service'
 import { startInspection } from '../services/start-inspection.service'
 import type {
   CreateInspectionBody,
+  InspectionAnswerParams,
   InspectionIdParams,
   ListInspectionsQuery,
+  SaveInspectionAnswerBody,
 } from '../validators/inspection.validator'
 
 export async function listInspectionsController(
@@ -76,6 +79,48 @@ export async function startInspectionController(
       message: 'Inspection démarrée avec succès.',
       data: {
         inspection,
+      },
+    })
+  } catch (error) {
+    next(error)
+  }
+}
+
+export async function saveInspectionAnswerController(
+  request: Request<
+    Record<string, string>,
+    unknown,
+    SaveInspectionAnswerBody
+  >,
+  response: Response,
+  next: NextFunction,
+): Promise<void> {
+  try {
+    const currentUserId = request.auth?.userId
+
+    if (!currentUserId) {
+      throw new AppError(
+        401,
+        'Authentification requise.',
+        'AUTHENTICATION_REQUIRED',
+      )
+    }
+
+    const params =
+      response.locals.validatedParams as InspectionAnswerParams
+
+    const answer = await saveInspectionAnswer(
+      params.inspectionId,
+      params.questionId,
+      request.body,
+      currentUserId,
+    )
+
+    response.status(200).json({
+      success: true,
+      message: 'Réponse enregistrée avec succès.',
+      data: {
+        answer,
       },
     })
   } catch (error) {

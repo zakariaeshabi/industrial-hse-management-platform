@@ -126,3 +126,71 @@ export const inspectionIdParamsSchema = z
 export type InspectionIdParams = z.infer<
   typeof inspectionIdParamsSchema
 >
+export const inspectionAnswerParamsSchema = z
+  .object({
+    inspectionId: z.coerce
+      .number()
+      .int()
+      .positive(),
+
+    questionId: z.coerce
+      .number()
+      .int()
+      .positive(),
+  })
+  .strict()
+
+export const saveInspectionAnswerSchema = z
+  .object({
+    responseBoolean: z
+      .boolean()
+      .optional(),
+
+    responseText: z
+      .string()
+      .trim()
+      .max(5000, 'La réponse est trop longue.')
+      .optional(),
+
+    responseNumber: z
+      .number()
+      .finite()
+      .optional(),
+
+    selectedOptionId: z.coerce
+      .number()
+      .int()
+      .positive()
+      .optional(),
+
+    selectedOptionIds: z
+      .array(
+        z.coerce
+          .number()
+          .int()
+          .positive(),
+      )
+      .min(1)
+      .max(50)
+      .refine(
+        (values) =>
+          new Set(values).size === values.length,
+        'Une option ne peut pas être sélectionnée plusieurs fois.',
+      )
+      .optional(),
+
+    comment: z
+      .string()
+      .trim()
+      .max(2000, 'Le commentaire est trop long.')
+      .optional(),
+  })
+  .strict()
+
+export type InspectionAnswerParams = z.infer<
+  typeof inspectionAnswerParamsSchema
+>
+
+export type SaveInspectionAnswerBody = z.infer<
+  typeof saveInspectionAnswerSchema
+>
