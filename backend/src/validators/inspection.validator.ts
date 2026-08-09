@@ -113,3 +113,16 @@ export const listInspectionsQuerySchema = z
 export type ListInspectionsQuery = z.infer<
   typeof listInspectionsQuerySchema
 >
+
+export const inspectionIdParamsSchema = z
+  .object({
+    inspectionId: z.coerce
+      .number()
+      .int()
+      .positive(),
+  })
+  .strict()
+
+export type InspectionIdParams = z.infer<
+  typeof inspectionIdParamsSchema
+>
