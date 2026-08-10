@@ -223,4 +223,22 @@ export const completeInspectionSchema = z
 export type CompleteInspectionBody = z.infer<
   typeof completeInspectionSchema
 >
+export const cancelInspectionSchema = z
+  .object({
+    cancellationReason: z
+      .string()
+      .trim()
+      .min(
+        5,
+        'Le motif d’annulation doit contenir au moins 5 caractères.',
+      )
+      .max(
+        500,
+        'Le motif d’annulation est trop long.',
+      ),
+  })
+  .strict()
 
+export type CancelInspectionBody = z.infer<
+  typeof cancelInspectionSchema
+>

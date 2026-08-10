@@ -3,6 +3,7 @@ import type {
   Request,
   Response,
 } from 'express'
+import { cancelInspection } from '../services/cancel-inspection.service'
 import { getInspectionDetail } from '../services/inspection-detail.service'
 import { AppError } from '../middlewares/errorHandler'
 import { completeInspection } from '../services/complete-inspection.service'
@@ -11,6 +12,7 @@ import { listInspections } from '../services/inspection.service'
 import { saveInspectionAnswer } from '../services/save-inspection-answer.service'
 import { startInspection } from '../services/start-inspection.service'
 import type {
+  CancelInspectionBody,
   CompleteInspectionBody,
   CreateInspectionBody,
   InspectionAnswerParams,
@@ -163,7 +165,45 @@ export async function saveInspectionAnswerController(
     next(error)
   }
 }
+export async function cancelInspectionController(
+  request: Request<
+    Record<string, string>,
+    unknown,
+    CancelInspectionBody
+  >,
+  response: Response,
+  next: NextFunction,
+): Promise<void> {
+  try {
+    const currentUserId = request.auth?.userId
 
+    if (!currentUserId) {
+      throw new AppError(
+        401,
+        'Authentification requise.',
+        'AUTHENTICATION_REQUIRED',
+      )
+    }
+
+    const params =
+      response.locals.validatedParams as InspectionIdParams
+
+    const inspection = await cancelInspection(
+      params.inspectionId,
+      request.body.cancellationReason,
+    )
+
+    response.status(200).json({
+      success: true,
+      message: 'Inspection annulée avec succès.',
+      data: {
+        inspection,
+      },
+    })
+  } catch (error) {
+    next(error)
+  }
+}
 export async function completeInspectionController(
   request: Request<
     Record<string, string>,

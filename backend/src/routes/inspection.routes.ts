@@ -1,6 +1,7 @@
 import { Router } from 'express'
 
 import {
+  cancelInspectionController,
   completeInspectionController,
   createInspectionController,
   listInspectionsController,
@@ -16,6 +17,7 @@ import {
   validateQuery,
 } from '../middlewares/validateRequest'
 import {
+  cancelInspectionSchema,
   completeInspectionSchema,
   createInspectionSchema,
   inspectionAnswerParamsSchema,
@@ -56,7 +58,13 @@ inspectionRouter.patch(
   validateBody(completeInspectionSchema),
   completeInspectionController,
 )
-
+inspectionRouter.patch(
+  '/:inspectionId/cancel',
+  requirePermission('inspections.close'),
+  validateParams(inspectionIdParamsSchema),
+  validateBody(cancelInspectionSchema),
+  cancelInspectionController,
+)
 inspectionRouter.put(
   '/:inspectionId/answers/:questionId',
   requirePermission('inspections.execute'),
