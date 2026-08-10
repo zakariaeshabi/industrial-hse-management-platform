@@ -6,7 +6,84 @@ import type {
 
 import { AppError } from '../middlewares/errorHandler'
 import { createNonConformity } from '../services/create-non-conformity.service'
-import type { CreateNonConformityBody } from '../validators/non-conformity.validator'
+import { getNonConformityDetail } from '../services/non-conformity-detail.service'
+import { listNonConformities } from '../services/non-conformity.service'
+import type {
+  CreateNonConformityBody,
+  ListNonConformitiesQuery,
+  NonConformityIdParams,
+} from '../validators/non-conformity.validator'
+
+export async function listNonConformitiesController(
+  request: Request,
+  response: Response,
+  next: NextFunction,
+): Promise<void> {
+  try {
+    const currentUserId = request.auth?.userId
+
+    if (!currentUserId) {
+      throw new AppError(
+        401,
+        'Authentification requise.',
+        'AUTHENTICATION_REQUIRED',
+      )
+    }
+
+    const filters =
+      response.locals
+        .validatedQuery as ListNonConformitiesQuery
+
+    const result = await listNonConformities(
+      filters,
+      currentUserId,
+    )
+
+    response.status(200).json({
+      success: true,
+      data: result,
+    })
+  } catch (error) {
+    next(error)
+  }
+}
+
+export async function getNonConformityDetailController(
+  request: Request,
+  response: Response,
+  next: NextFunction,
+): Promise<void> {
+  try {
+    const currentUserId = request.auth?.userId
+
+    if (!currentUserId) {
+      throw new AppError(
+        401,
+        'Authentification requise.',
+        'AUTHENTICATION_REQUIRED',
+      )
+    }
+
+    const params =
+      response.locals
+        .validatedParams as NonConformityIdParams
+
+    const nonConformity =
+      await getNonConformityDetail(
+        params.nonConformityId,
+        currentUserId,
+      )
+
+    response.status(200).json({
+      success: true,
+      data: {
+        nonConformity,
+      },
+    })
+  } catch (error) {
+    next(error)
+  }
+}
 
 export async function createNonConformityController(
   request: Request<
@@ -36,8 +113,7 @@ export async function createNonConformityController(
 
     response.status(201).json({
       success: true,
-      message:
-        'Non-conformité créée avec succès.',
+      message: 'Non-conformité créée avec succès.',
       data: {
         nonConformity,
       },

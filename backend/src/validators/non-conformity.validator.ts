@@ -117,3 +117,95 @@ export type CreateNonConformityBody =
   z.infer<
     typeof createNonConformitySchema
   >
+
+  export const listNonConformitiesQuerySchema = z
+  .object({
+    page: z.coerce
+      .number()
+      .int()
+      .positive()
+      .default(1),
+
+    limit: z.coerce
+      .number()
+      .int()
+      .min(1)
+      .max(100)
+      .default(20),
+
+    search: z
+      .string()
+      .trim()
+      .max(100)
+      .optional(),
+
+    status: z
+      .enum([
+        'all',
+        'OPEN',
+        'IN_PROGRESS',
+        'PENDING_VERIFICATION',
+        'CLOSED',
+        'CANCELLED',
+      ])
+      .default('all'),
+
+    severity: z
+      .enum([
+        'all',
+        'MINOR',
+        'MAJOR',
+        'CRITICAL',
+      ])
+      .default('all'),
+
+    riskLevel: z
+      .enum([
+        'all',
+        'LOW',
+        'MODERATE',
+        'HIGH',
+        'CRITICAL',
+      ])
+      .default('all'),
+
+    overdue: z
+      .enum([
+        'all',
+        'yes',
+        'no',
+      ])
+      .default('all'),
+
+    siteId: z.coerce
+      .number()
+      .int()
+      .positive()
+      .optional(),
+
+    assignedToId: z.coerce
+      .number()
+      .int()
+      .positive()
+      .optional(),
+  })
+  .strict()
+
+export type ListNonConformitiesQuery =
+  z.infer<
+    typeof listNonConformitiesQuerySchema
+  >
+
+export const nonConformityIdParamsSchema = z
+  .object({
+    nonConformityId: z.coerce
+      .number()
+      .int()
+      .positive(),
+  })
+  .strict()
+
+export type NonConformityIdParams =
+  z.infer<
+    typeof nonConformityIdParamsSchema
+  >
