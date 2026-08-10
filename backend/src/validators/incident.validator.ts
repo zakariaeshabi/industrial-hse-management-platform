@@ -179,3 +179,39 @@ export const incidentIdParamsSchema = z
 export type IncidentIdParams = z.infer<
   typeof incidentIdParamsSchema
 >
+export const updateIncidentStatusSchema = z
+  .object({
+    status: z.enum([
+      'UNDER_INVESTIGATION',
+      'ACTION_REQUIRED',
+      'RESOLVED',
+    ]),
+
+    rootCause: z
+      .string()
+      .trim()
+      .min(
+        5,
+        'La cause racine doit contenir au moins 5 caractères.',
+      )
+      .max(
+        10000,
+        'La cause racine est trop longue.',
+      )
+      .optional(),
+
+    immediateActions: z
+      .string()
+      .trim()
+      .max(
+        5000,
+        'Les actions immédiates sont trop longues.',
+      )
+      .optional(),
+  })
+  .strict()
+
+export type UpdateIncidentStatusBody =
+  z.infer<
+    typeof updateIncidentStatusSchema
+  >
