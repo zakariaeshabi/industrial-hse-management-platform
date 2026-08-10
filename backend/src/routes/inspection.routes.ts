@@ -4,6 +4,7 @@ import {
   completeInspectionController,
   createInspectionController,
   listInspectionsController,
+  getInspectionDetailController,
   saveInspectionAnswerController,
   startInspectionController,
 } from '../controllers/inspection.controller'
@@ -32,6 +33,13 @@ inspectionRouter.get(
   requirePermission('inspections.view'),
   validateQuery(listInspectionsQuerySchema),
   listInspectionsController,
+)
+
+inspectionRouter.get(
+  '/:inspectionId',
+  requirePermission('inspections.view'),
+  validateParams(inspectionIdParamsSchema),
+  getInspectionDetailController,
 )
 
 inspectionRouter.patch(

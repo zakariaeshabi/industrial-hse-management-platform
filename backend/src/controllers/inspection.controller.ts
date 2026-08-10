@@ -3,7 +3,7 @@ import type {
   Request,
   Response,
 } from 'express'
-
+import { getInspectionDetail } from '../services/inspection-detail.service'
 import { AppError } from '../middlewares/errorHandler'
 import { completeInspection } from '../services/complete-inspection.service'
 import { createInspection } from '../services/create-inspection.service'
@@ -46,6 +46,40 @@ export async function listInspectionsController(
     response.status(200).json({
       success: true,
       data: result,
+    })
+  } catch (error) {
+    next(error)
+  }
+}
+export async function getInspectionDetailController(
+  request: Request,
+  response: Response,
+  next: NextFunction,
+): Promise<void> {
+  try {
+    const currentUserId = request.auth?.userId
+
+    if (!currentUserId) {
+      throw new AppError(
+        401,
+        'Authentification requise.',
+        'AUTHENTICATION_REQUIRED',
+      )
+    }
+
+    const params =
+      response.locals.validatedParams as InspectionIdParams
+
+    const inspection = await getInspectionDetail(
+      params.inspectionId,
+      currentUserId,
+    )
+
+    response.status(200).json({
+      success: true,
+      data: {
+        inspection,
+      },
     })
   } catch (error) {
     next(error)
