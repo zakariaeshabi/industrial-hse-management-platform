@@ -96,3 +96,86 @@ export const createIncidentSchema = z
 export type CreateIncidentBody = z.infer<
   typeof createIncidentSchema
 >
+export const listIncidentsQuerySchema = z
+  .object({
+    page: z.coerce
+      .number()
+      .int()
+      .positive()
+      .default(1),
+
+    limit: z.coerce
+      .number()
+      .int()
+      .min(1)
+      .max(100)
+      .default(20),
+
+    search: z
+      .string()
+      .trim()
+      .max(100)
+      .optional(),
+
+    status: z
+      .enum([
+        'all',
+        'REPORTED',
+        'UNDER_INVESTIGATION',
+        'ACTION_REQUIRED',
+        'RESOLVED',
+        'CLOSED',
+      ])
+      .default('all'),
+
+    incidentType: z
+      .enum([
+        'all',
+        'ACCIDENT',
+        'NEAR_MISS',
+        'HAZARD',
+        'ENVIRONMENTAL',
+        'OTHER',
+      ])
+      .default('all'),
+
+    riskLevel: z
+      .enum([
+        'all',
+        'LOW',
+        'MODERATE',
+        'HIGH',
+        'CRITICAL',
+      ])
+      .default('all'),
+
+    siteId: z.coerce
+      .number()
+      .int()
+      .positive()
+      .optional(),
+
+    assignedToId: z.coerce
+      .number()
+      .int()
+      .positive()
+      .optional(),
+  })
+  .strict()
+
+export type ListIncidentsQuery = z.infer<
+  typeof listIncidentsQuerySchema
+>
+
+export const incidentIdParamsSchema = z
+  .object({
+    incidentId: z.coerce
+      .number()
+      .int()
+      .positive(),
+  })
+  .strict()
+
+export type IncidentIdParams = z.infer<
+  typeof incidentIdParamsSchema
+>
