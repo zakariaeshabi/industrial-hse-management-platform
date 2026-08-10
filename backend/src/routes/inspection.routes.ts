@@ -1,22 +1,28 @@
 import { Router } from 'express'
-import { uploadInspectionEvidenceController } from '../controllers/evidence.controller'
-import { uploadSingleEvidence } from '../middlewares/evidenceUpload'
+
+import {
+  downloadInspectionEvidenceController,
+  listInspectionEvidenceController,
+  uploadInspectionEvidenceController,
+} from '../controllers/evidence.controller'
 import {
   cancelInspectionController,
   completeInspectionController,
   createInspectionController,
-  listInspectionsController,
   getInspectionDetailController,
+  listInspectionsController,
   saveInspectionAnswerController,
   startInspectionController,
 } from '../controllers/inspection.controller'
 import { authenticateAccessToken } from '../middlewares/authenticate'
 import { requirePermission } from '../middlewares/authorize'
+import { uploadSingleEvidence } from '../middlewares/evidenceUpload'
 import {
   validateBody,
   validateParams,
   validateQuery,
 } from '../middlewares/validateRequest'
+import { inspectionEvidenceParamsSchema } from '../validators/evidence.validator'
 import {
   cancelInspectionSchema,
   completeInspectionSchema,
@@ -36,6 +42,20 @@ inspectionRouter.get(
   requirePermission('inspections.view'),
   validateQuery(listInspectionsQuerySchema),
   listInspectionsController,
+)
+
+inspectionRouter.get(
+  '/:inspectionId/evidence',
+  requirePermission('inspections.view'),
+  validateParams(inspectionIdParamsSchema),
+  listInspectionEvidenceController,
+)
+
+inspectionRouter.get(
+  '/:inspectionId/evidence/:evidenceId/download',
+  requirePermission('inspections.view'),
+  validateParams(inspectionEvidenceParamsSchema),
+  downloadInspectionEvidenceController,
 )
 
 inspectionRouter.get(
@@ -59,6 +79,7 @@ inspectionRouter.patch(
   validateBody(completeInspectionSchema),
   completeInspectionController,
 )
+
 inspectionRouter.patch(
   '/:inspectionId/cancel',
   requirePermission('inspections.close'),
@@ -66,6 +87,7 @@ inspectionRouter.patch(
   validateBody(cancelInspectionSchema),
   cancelInspectionController,
 )
+
 inspectionRouter.put(
   '/:inspectionId/answers/:questionId',
   requirePermission('inspections.execute'),
@@ -73,6 +95,7 @@ inspectionRouter.put(
   validateBody(saveInspectionAnswerSchema),
   saveInspectionAnswerController,
 )
+
 inspectionRouter.post(
   '/:inspectionId/evidence',
   requirePermission('inspections.execute'),
@@ -80,6 +103,7 @@ inspectionRouter.post(
   uploadSingleEvidence,
   uploadInspectionEvidenceController,
 )
+
 inspectionRouter.post(
   '/',
   requirePermission('inspections.plan'),
