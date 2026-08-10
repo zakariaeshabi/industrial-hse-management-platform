@@ -1,5 +1,6 @@
 import { Router } from 'express'
-
+import { uploadInspectionEvidenceController } from '../controllers/evidence.controller'
+import { uploadSingleEvidence } from '../middlewares/evidenceUpload'
 import {
   cancelInspectionController,
   completeInspectionController,
@@ -72,7 +73,13 @@ inspectionRouter.put(
   validateBody(saveInspectionAnswerSchema),
   saveInspectionAnswerController,
 )
-
+inspectionRouter.post(
+  '/:inspectionId/evidence',
+  requirePermission('inspections.execute'),
+  validateParams(inspectionIdParamsSchema),
+  uploadSingleEvidence,
+  uploadInspectionEvidenceController,
+)
 inspectionRouter.post(
   '/',
   requirePermission('inspections.plan'),
