@@ -3,6 +3,7 @@ import cors from 'cors'
 import express from 'express'
 import { rateLimit } from 'express-rate-limit'
 import helmet from 'helmet'
+import { incidentRouter } from './routes/incident.routes'
 
 import { env } from './config/env'
 import {
@@ -59,6 +60,7 @@ app.use('/api/v1/health', healthRouter)
 app.use('/api/v1/users', userRouter)
 app.use('/api/v1/checklists', checklistRouter)
 app.use('/api/v1/inspections', inspectionRouter)
+app.use('/api/v1/incidents', incidentRouter)
 
 // Ces gestionnaires doivent toujours rester à la fin.
 app.use(notFoundHandler)
