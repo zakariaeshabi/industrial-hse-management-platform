@@ -1,3 +1,4 @@
+
 import {
   ArrowLeft,
   Construction,
@@ -10,6 +11,7 @@ import {
   Route,
   Routes,
 } from 'react-router'
+import { NotificationsPage } from './pages/NotificationsPage'
 import { InspectionDetailPage } from './pages/InspectionDetailPage'
 import { CreateInspectionPage } from './pages/CreateInspectionPage'
 import { ProtectedRoute } from './components/auth/ProtectedRoute'
@@ -39,10 +41,6 @@ const placeholderRoutes = [
   {
     path: 'corrective-actions',
     title: 'Actions correctives',
-  },
-  {
-    path: 'notifications',
-    title: 'Centre de notifications',
   },
   {
     path: 'reports',
@@ -142,6 +140,11 @@ function App() {
               path="inspections"
               element={<InspectionsPage />}
             />
+
+            <Route
+  path="notifications"
+  element={<NotificationsPage />}
+/>
 
            <Route
   path="inspections/new"
