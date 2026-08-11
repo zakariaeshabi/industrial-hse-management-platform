@@ -154,3 +154,112 @@ svg {
   border-radius: 999px;
   background-clip: padding-box;
 }
+
+.user-menu-wrapper {
+  position: relative;
+}
+
+.user-menu__chevron {
+  transition: transform 160ms ease;
+}
+
+.user-menu__chevron--open {
+  transform: rotate(180deg);
+}
+
+.user-menu-dropdown {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 270px;
+  overflow: hidden;
+  border: 1px solid #d2e1df;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 18px 45px rgb(18 59 56 / 16%);
+}
+
+.user-menu-dropdown__profile {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 17px;
+  border-bottom: 1px solid #e4edeb;
+  color: #176f68;
+}
+
+.user-menu-dropdown__profile div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.user-menu-dropdown__profile strong {
+  color: #284d4a;
+  font-size: 0.88rem;
+}
+
+.user-menu-dropdown__profile span {
+  overflow: hidden;
+  color: #728987;
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-menu-dropdown__logout {
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 17px;
+  border: 0;
+  background: #ffffff;
+  color: #ad3d3d;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.user-menu-dropdown__logout:hover:not(:disabled) {
+  background: #fff1f1;
+}
+
+.user-menu-dropdown__logout:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.sidebar__logout {
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  gap: 13px;
+  padding: 0 17px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 11px;
+  background: rgb(255 255 255 / 5%);
+  color: #c6d8d5;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.sidebar__logout:hover:not(:disabled) {
+  background: rgb(218 75 75 / 15%);
+  color: #ffd2d2;
+}
+
+.sidebar__logout:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}

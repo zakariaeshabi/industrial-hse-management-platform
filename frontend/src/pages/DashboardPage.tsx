@@ -2,6 +2,8 @@ import {
   Bell,
   CalendarPlus,
   ChevronDown,
+  LogOut,
+  UserRound,
 } from 'lucide-react'
 import {
   lazy,
@@ -23,23 +25,24 @@ import type {
 } from '../types/dashboard'
 
 const ComplianceChart = lazy(() =>
-  import('../components/dashboard/ComplianceChart').then(
-    (module) => ({
-      default: module.ComplianceChart,
-    }),
-  ),
+  import(
+    '../components/dashboard/ComplianceChart'
+  ).then((module) => ({
+    default: module.ComplianceChart,
+  })),
 )
 
-const formattedDate = new Intl.DateTimeFormat('fr-FR', {
-  weekday: 'long',
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-}).format(new Date())
+const formattedDate =
+  new Intl.DateTimeFormat('fr-FR', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(new Date())
 
 export function DashboardPage() {
   const navigate = useNavigate()
-  const { user } = useAuth()
+  const { user, logout } = useAuth()
 
   const [summary, setSummary] =
     useState<DashboardSummary | null>(null)
@@ -50,38 +53,65 @@ export function DashboardPage() {
   const [errorMessage, setErrorMessage] =
     useState<string | null>(null)
 
-useEffect(() => {
-  let isCancelled = false
+  const [
+    isUserMenuOpen,
+    setIsUserMenuOpen,
+  ] = useState(false)
 
-  fetchDashboardSummary()
-    .then((dashboardSummary) => {
-      if (isCancelled) return
+  const [isLoggingOut, setIsLoggingOut] =
+    useState(false)
 
-      setSummary(dashboardSummary)
-      setErrorMessage(null)
-    })
-    .catch((error: unknown) => {
+  useEffect(() => {
+    let isCancelled = false
+
+    fetchDashboardSummary()
+      .then((dashboardSummary) => {
+        if (isCancelled) return
+
+        setSummary(dashboardSummary)
+        setErrorMessage(null)
+      })
+      .catch((error: unknown) => {
+        console.error(
+          'Erreur de chargement du tableau de bord :',
+          error,
+        )
+
+        if (!isCancelled) {
+          setErrorMessage(
+            'Impossible de charger les indicateurs.',
+          )
+        }
+      })
+      .finally(() => {
+        if (!isCancelled) {
+          setIsLoading(false)
+        }
+      })
+
+    return () => {
+      isCancelled = true
+    }
+  }, [])
+
+  const handleLogout = async () => {
+    if (isLoggingOut) return
+
+    setIsLoggingOut(true)
+
+    try {
+      await logout()
+    } catch (error) {
       console.error(
-        'Erreur de chargement du tableau de bord :',
+        'Erreur pendant la déconnexion :',
         error,
       )
-
-      if (isCancelled) return
-
-      setErrorMessage(
-        'Impossible de charger les indicateurs.',
-      )
-    })
-    .finally(() => {
-      if (!isCancelled) {
-        setIsLoading(false)
-      }
-    })
-
-  return () => {
-    isCancelled = true
+    } finally {
+      navigate('/login', {
+        replace: true,
+      })
+    }
   }
-}, [])
 
   const helperText = isLoading
     ? 'Synchronisation en cours...'
@@ -118,7 +148,8 @@ useEffect(() => {
         id: 'active-non-conformities',
         label: 'Non-conformités actives',
         value:
-          summary?.nonConformities.active ?? 0,
+          summary?.nonConformities.active ??
+          0,
         tone: 'amber',
         icon: 'triangle-alert',
         helperText,
@@ -127,7 +158,8 @@ useEffect(() => {
         id: 'overdue-actions',
         label: 'Actions en retard',
         value:
-          summary?.correctiveActions.overdue ?? 0,
+          summary?.correctiveActions
+            .overdue ?? 0,
         tone: 'red',
         icon: 'clock-alert',
         helperText,
@@ -150,6 +182,11 @@ useEffect(() => {
 
   const unreadNotifications =
     summary?.unreadNotifications ?? 0
+
+  const canPlanInspection =
+    user?.permissions.includes(
+      'inspections.plan',
+    ) ?? false
 
   return (
     <main className="dashboard">
@@ -185,8 +222,14 @@ useEffect(() => {
             className="notification-button"
             type="button"
             aria-label={`${unreadNotifications} notification(s) non lue(s)`}
+            onClick={() =>
+              navigate('/notifications')
+            }
           >
-            <Bell size={20} aria-hidden="true" />
+            <Bell
+              size={20}
+              aria-hidden="true"
+            />
 
             {unreadNotifications > 0 && (
               <span className="notification-button__badge">
@@ -197,33 +240,101 @@ useEffect(() => {
             )}
           </button>
 
-          <button className="user-menu" type="button">
-            <span className="user-menu__avatar">
-              {initials}
-            </span>
+          <div className="user-menu-wrapper">
+            <button
+              className="user-menu"
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded={
+                isUserMenuOpen
+              }
+              onClick={() =>
+                setIsUserMenuOpen(
+                  (current) => !current,
+                )
+              }
+            >
+              <span className="user-menu__avatar">
+                {initials}
+              </span>
 
-            <span className="user-menu__identity">
-              <strong>{displayName}</strong>
-              <small>{roleName}</small>
-            </span>
+              <span className="user-menu__identity">
+                <strong>{displayName}</strong>
+                <small>{roleName}</small>
+              </span>
 
-            <ChevronDown
-              size={17}
-              aria-hidden="true"
-            />
-          </button>
+              <ChevronDown
+                className={
+                  isUserMenuOpen
+                    ? 'user-menu__chevron user-menu__chevron--open'
+                    : 'user-menu__chevron'
+                }
+                size={17}
+                aria-hidden="true"
+              />
+            </button>
 
-          <button
-            className="primary-button"
-            type="button"
-            onClick={() => navigate('/inspections')}
-          >
-            <CalendarPlus
-              size={19}
-              aria-hidden="true"
-            />
-            Planifier une inspection
-          </button>
+            {isUserMenuOpen && (
+              <div
+                className="user-menu-dropdown"
+                role="menu"
+              >
+                <div className="user-menu-dropdown__profile">
+                  <UserRound
+                    size={20}
+                    aria-hidden="true"
+                  />
+
+                  <div>
+                    <strong>
+                      {displayName}
+                    </strong>
+
+                    <span>
+                      {user?.email}
+                    </span>
+                  </div>
+                </div>
+
+                <button
+                  className="user-menu-dropdown__logout"
+                  type="button"
+                  role="menuitem"
+                  disabled={isLoggingOut}
+                  onClick={() => {
+                    void handleLogout()
+                  }}
+                >
+                  <LogOut
+                    size={17}
+                    aria-hidden="true"
+                  />
+
+                  {isLoggingOut
+                    ? 'Déconnexion...'
+                    : 'Se déconnecter'}
+                </button>
+              </div>
+            )}
+          </div>
+
+          {canPlanInspection && (
+            <button
+              className="primary-button"
+              type="button"
+              onClick={() =>
+                navigate(
+                  '/inspections/new',
+                )
+              }
+            >
+              <CalendarPlus
+                size={19}
+                aria-hidden="true"
+              />
+              Planifier une inspection
+            </button>
+          )}
         </div>
       </header>
 

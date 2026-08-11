@@ -10,12 +10,15 @@ import {
   Route,
   Routes,
 } from 'react-router'
-import { ChecklistDetailPage } from './pages/ChecklistDetailPage'
-import { CreateChecklistPage } from './pages/CreateChecklistPage'
+import { InspectionDetailPage } from './pages/InspectionDetailPage'
+import { CreateInspectionPage } from './pages/CreateInspectionPage'
 import { ProtectedRoute } from './components/auth/ProtectedRoute'
 import { Sidebar } from './components/layout/Sidebar'
+import { ChecklistDetailPage } from './pages/ChecklistDetailPage'
 import { ChecklistsPage } from './pages/ChecklistsPage'
+import { CreateChecklistPage } from './pages/CreateChecklistPage'
 import { DashboardPage } from './pages/DashboardPage'
+import { InspectionsPage } from './pages/InspectionsPage'
 import { LoginPage } from './pages/LoginPage'
 
 import './App.css'
@@ -25,10 +28,6 @@ interface ModulePlaceholderProps {
 }
 
 const placeholderRoutes = [
-  {
-    path: 'inspections',
-    title: 'Gestion des inspections',
-  },
   {
     path: 'incidents',
     title: 'Déclaration des incidents',
@@ -130,13 +129,28 @@ function App() {
             />
 
             <Route
-  path="checklists/new"
-  element={<CreateChecklistPage />}
+              path="checklists/new"
+              element={<CreateChecklistPage />}
+            />
+
+            <Route
+              path="checklists/:checklistId"
+              element={<ChecklistDetailPage />}
+            />
+
+            <Route
+              path="inspections"
+              element={<InspectionsPage />}
+            />
+
+           <Route
+  path="inspections/new"
+  element={<CreateInspectionPage />}
 />
 
             <Route
-  path="checklists/:checklistId"
-  element={<ChecklistDetailPage />}
+  path="inspections/:inspectionId"
+  element={<InspectionDetailPage />}
 />
 
             {placeholderRoutes.map((route) => (
@@ -144,9 +158,7 @@ function App() {
                 key={route.path}
                 path={route.path}
                 element={
-                  <ModulePlaceholder
-                    title={route.title}
-                  />
+                  <ModulePlaceholder title={route.title} />
                 }
               />
             ))}

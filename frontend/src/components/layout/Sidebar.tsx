@@ -3,6 +3,7 @@ import {
   ClipboardCheck,
   FileText,
   LayoutDashboard,
+  LogOut,
   MapPin,
   Search,
   Settings,
@@ -11,7 +12,13 @@ import {
   Users,
   type LucideIcon,
 } from 'lucide-react'
-import { NavLink } from 'react-router'
+import { useState } from 'react'
+import {
+  NavLink,
+  useNavigate,
+} from 'react-router'
+
+import { useAuth } from '../../hooks/useAuth'
 
 interface NavigationItem {
   label: string
@@ -58,11 +65,49 @@ const navigationItems: NavigationItem[] = [
 ]
 
 export function Sidebar() {
+  const navigate = useNavigate()
+  const { user, logout } = useAuth()
+
+  const [isLoggingOut, setIsLoggingOut] =
+    useState(false)
+
+  const handleLogout = async () => {
+    if (isLoggingOut) return
+
+    setIsLoggingOut(true)
+
+    try {
+      await logout()
+    } catch (error) {
+      console.error(
+        'Erreur pendant la déconnexion :',
+        error,
+      )
+    } finally {
+      navigate('/login', {
+        replace: true,
+      })
+    }
+  }
+
+  const siteLabel = user?.site
+    ? `${user.site.code} · ${
+        user.site.location ??
+        user.site.name
+      }`
+    : 'Site non défini'
+
   return (
     <aside className="sidebar">
       <div className="sidebar__brand">
-        <div className="sidebar__logo" aria-hidden="true">
-          <ShieldCheck size={28} strokeWidth={2.2} />
+        <div
+          className="sidebar__logo"
+          aria-hidden="true"
+        >
+          <ShieldCheck
+            size={28}
+            strokeWidth={2.2}
+          />
         </div>
 
         <div>
@@ -82,14 +127,20 @@ export function Sidebar() {
             <NavLink
               className={({ isActive }) =>
                 `sidebar__link ${
-                  isActive ? 'sidebar__link--active' : ''
+                  isActive
+                    ? 'sidebar__link--active'
+                    : ''
                 }`
               }
               end={item.path === '/'}
               key={item.path}
               to={item.path}
             >
-              <Icon size={20} strokeWidth={1.9} aria-hidden="true" />
+              <Icon
+                size={20}
+                strokeWidth={1.9}
+                aria-hidden="true"
+              />
               <span>{item.label}</span>
             </NavLink>
           )
@@ -98,18 +149,47 @@ export function Sidebar() {
 
       <div className="sidebar__footer">
         <div className="sidebar__site">
-          <MapPin size={19} aria-hidden="true" />
+          <MapPin
+            size={19}
+            aria-hidden="true"
+          />
 
           <div>
             <span>Site industriel</span>
-            <strong>JFC 2 · Jorf Lasfar</strong>
+            <strong>{siteLabel}</strong>
           </div>
         </div>
 
-        <NavLink className="sidebar__settings" to="/settings">
-          <Settings size={19} aria-hidden="true" />
+        <NavLink
+          className="sidebar__settings"
+          to="/settings"
+        >
+          <Settings
+            size={19}
+            aria-hidden="true"
+          />
           <span>Paramètres</span>
         </NavLink>
+
+        <button
+          className="sidebar__logout"
+          type="button"
+          disabled={isLoggingOut}
+          onClick={() => {
+            void handleLogout()
+          }}
+        >
+          <LogOut
+            size={19}
+            aria-hidden="true"
+          />
+
+          <span>
+            {isLoggingOut
+              ? 'Déconnexion...'
+              : 'Se déconnecter'}
+          </span>
+        </button>
       </div>
     </aside>
   )
