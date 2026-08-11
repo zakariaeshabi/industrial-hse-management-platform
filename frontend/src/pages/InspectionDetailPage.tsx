@@ -1,4 +1,3 @@
-import axios from 'axios'
 import {
   ArrowLeft,
   CalendarClock,
@@ -20,8 +19,10 @@ import {
   useNavigate,
   useParams,
 } from 'react-router'
-
+import { InspectionCompletionForm } from '../components/inspections/InspectionCompletionForm'
+import { InspectionQuestionForm } from '../components/inspections/InspectionQuestionForm'
 import { useAuth } from '../hooks/useAuth'
+import { getApiErrorMessage } from '../services/auth.service'
 import {
   fetchInspectionDetail,
   startInspection,
@@ -33,23 +34,7 @@ import type {
 } from '../types/inspection'
 
 import './InspectionDetailPage.css'
-interface ApiErrorPayload {
-  message?: string
-  code?: string
-}
 
-function getApiErrorMessage(
-  error: unknown,
-): string {
-  if (axios.isAxiosError<ApiErrorPayload>(error)) {
-    return (
-      error.response?.data.message ??
-      'Impossible d’effectuer cette action.'
-    )
-  }
-
-  return 'Une erreur inattendue est survenue.'
-}
 const statusConfig: Record<
   InspectionStatus,
   {
@@ -79,18 +64,18 @@ const statusConfig: Record<
   },
 }
 
-const dateFormatter = new Intl.DateTimeFormat(
-  'fr-FR',
-  {
+const dateFormatter =
+  new Intl.DateTimeFormat('fr-FR', {
     dateStyle: 'long',
     timeStyle: 'short',
-  },
-)
+  })
 
 function formatDate(
   value: string | null,
 ): string {
-  if (!value) return 'Non renseignée'
+  if (!value) {
+    return 'Non renseignée'
+  }
 
   const date = new Date(value)
 
@@ -113,7 +98,9 @@ function getAnswerLabel(
   if (
     question.responseType === 'YES_NO'
   ) {
-    if (answer.responseBoolean === null) {
+    if (
+      answer.responseBoolean === null
+    ) {
       return 'Réponse enregistrée'
     }
 
@@ -162,6 +149,7 @@ function getAnswerLabel(
 
 export function InspectionDetailPage() {
   const navigate = useNavigate()
+
   const { inspectionId } =
     useParams<{
       inspectionId: string
@@ -173,11 +161,14 @@ export function InspectionDetailPage() {
     Number(inspectionId)
 
   const hasValidId =
-    Number.isInteger(numericInspectionId) &&
-    numericInspectionId > 0
+    Number.isInteger(
+      numericInspectionId,
+    ) && numericInspectionId > 0
 
   const [inspection, setInspection] =
-    useState<InspectionDetail | null>(null)
+    useState<InspectionDetail | null>(
+      null,
+    )
 
   const [isLoading, setIsLoading] =
     useState(true)
@@ -185,17 +176,23 @@ export function InspectionDetailPage() {
   const [isStarting, setIsStarting] =
     useState(false)
 
-  const [errorMessage, setErrorMessage] =
-    useState<string | null>(null)
+  const [
+    errorMessage,
+    setErrorMessage,
+  ] = useState<string | null>(null)
 
-  const [actionError, setActionError] =
-    useState<string | null>(null)
+  const [
+    actionError,
+    setActionError,
+  ] = useState<string | null>(null)
 
   const [refreshKey, setRefreshKey] =
     useState(0)
 
   useEffect(() => {
-    if (!hasValidId) return
+    if (!hasValidId) {
+      return
+    }
 
     let isCancelled = false
 
@@ -203,9 +200,14 @@ export function InspectionDetailPage() {
       numericInspectionId,
     )
       .then((inspectionResult) => {
-        if (isCancelled) return
+        if (isCancelled) {
+          return
+        }
 
-        setInspection(inspectionResult)
+        setInspection(
+          inspectionResult,
+        )
+
         setErrorMessage(null)
       })
       .catch((error: unknown) => {
@@ -216,7 +218,10 @@ export function InspectionDetailPage() {
 
         if (!isCancelled) {
           setErrorMessage(
-            'Impossible de charger cette inspection.',
+            getApiErrorMessage(
+              error,
+              'Impossible de charger cette inspection.',
+            ),
           )
         }
       })
@@ -235,41 +240,57 @@ export function InspectionDetailPage() {
     refreshKey,
   ])
 
-    const canExecute =
+  const canExecute =
     user?.permissions.includes(
       'inspections.execute',
     ) ?? false
 
   const isAssignedInspector =
     inspection !== null &&
-    user?.id === inspection.inspector.id
+    user?.id ===
+      inspection.inspector.id
 
   const canStart =
     canExecute &&
     isAssignedInspector &&
     inspection?.status === 'PLANNED'
 
+  const canAnswer =
+    canExecute &&
+    isAssignedInspector &&
+    inspection?.status ===
+      'IN_PROGRESS'
+
   const handleRefresh = () => {
     setIsLoading(true)
     setActionError(null)
-    setRefreshKey((current) => current + 1)
+
+    setRefreshKey(
+      (current) => current + 1,
+    )
   }
 
   const handleStart = async () => {
-    if (!inspection) return
+    if (!inspection) {
+      return
+    }
 
     setIsStarting(true)
     setActionError(null)
 
     try {
-      await startInspection(inspection.id)
+      await startInspection(
+        inspection.id,
+      )
 
       const refreshedInspection =
         await fetchInspectionDetail(
           inspection.id,
         )
 
-      setInspection(refreshedInspection)
+      setInspection(
+        refreshedInspection,
+      )
     } catch (error: unknown) {
       console.error(
         'Erreur de démarrage :',
@@ -277,7 +298,10 @@ export function InspectionDetailPage() {
       )
 
       setActionError(
-        getApiErrorMessage(error),
+        getApiErrorMessage(
+          error,
+          'Impossible de démarrer cette inspection.',
+        ),
       )
     } finally {
       setIsStarting(false)
@@ -289,6 +313,7 @@ export function InspectionDetailPage() {
       <main className="inspection-detail-page">
         <div className="inspection-detail-message">
           <XCircle size={38} />
+
           <h1>Identifiant invalide</h1>
 
           <button
@@ -315,8 +340,10 @@ export function InspectionDetailPage() {
             className="inspection-detail-spin"
             size={38}
           />
+
           <p>
-            Chargement de l’inspection...
+            Chargement de
+            l’inspection...
           </p>
         </div>
       </main>
@@ -332,9 +359,14 @@ export function InspectionDetailPage() {
         <div className="inspection-detail-message inspection-detail-message--error">
           <XCircle size={38} />
 
-          <h1>Inspection indisponible</h1>
+          <h1>
+            Inspection indisponible
+          </h1>
 
-          <p>{errorMessage}</p>
+          <p>
+            {errorMessage ??
+              'Inspection introuvable.'}
+          </p>
 
           <button
             type="button"
@@ -348,16 +380,20 @@ export function InspectionDetailPage() {
   }
 
   const status =
-    statusConfig[inspection.status]
+    statusConfig[
+      inspection.status
+    ]
 
   const progressPercent =
-    inspection.progress.totalQuestions === 0
+    inspection.progress
+      .totalQuestions === 0
       ? 0
       : Math.round(
           (
             inspection.progress
               .answeredQuestions /
-            inspection.progress.totalQuestions
+            inspection.progress
+              .totalQuestions
           ) * 100,
         )
 
@@ -381,7 +417,9 @@ export function InspectionDetailPage() {
               {inspection.reference}
             </p>
 
-            <h1>{inspection.title}</h1>
+            <h1>
+              {inspection.title}
+            </h1>
 
             <p className="inspection-detail-description">
               {inspection.description ??
@@ -408,28 +446,31 @@ export function InspectionDetailPage() {
           </button>
 
           {canStart && (
-              <button
-                className="inspection-detail-start"
-                type="button"
-                disabled={isStarting}
-                onClick={handleStart}
-              >
-                {isStarting ? (
-                  <>
-                    <LoaderCircle
-                      className="inspection-detail-spin"
-                      size={18}
-                    />
-                    Démarrage...
-                  </>
-                ) : (
-                  <>
-                    <Play size={18} />
-                    Démarrer l’inspection
-                  </>
-                )}
-              </button>
-            )}
+            <button
+              className="inspection-detail-start"
+              type="button"
+              disabled={isStarting}
+              onClick={() => {
+                void handleStart()
+              }}
+            >
+              {isStarting ? (
+                <>
+                  <LoaderCircle
+                    className="inspection-detail-spin"
+                    size={18}
+                  />
+                  Démarrage...
+                </>
+              ) : (
+                <>
+                  <Play size={18} />
+                  Démarrer
+                  l’inspection
+                </>
+              )}
+            </button>
+          )}
         </div>
       </header>
 
@@ -438,27 +479,63 @@ export function InspectionDetailPage() {
           {actionError}
         </div>
       )}
-{inspection.status === 'PLANNED' &&
-  canExecute &&
-  !isAssignedInspector && (
-    <div className="inspection-detail-alert inspection-detail-alert--info">
-      Cette inspection est affectée à{' '}
-      <strong>
-        {inspection.inspector.firstName}{' '}
-        {inspection.inspector.lastName}
-      </strong>
-      . Seul cet inspecteur peut la démarrer.
-    </div>
-  )}
+
+      {inspection.status ===
+        'PLANNED' &&
+        canExecute &&
+        !isAssignedInspector && (
+          <div className="inspection-detail-alert inspection-detail-alert--info">
+            Cette inspection est
+            affectée à{' '}
+            <strong>
+              {
+                inspection.inspector
+                  .firstName
+              }{' '}
+              {
+                inspection.inspector
+                  .lastName
+              }
+            </strong>
+            . Seul cet inspecteur peut
+            la démarrer.
+          </div>
+        )}
+
+      {inspection.status ===
+        'IN_PROGRESS' &&
+        canExecute &&
+        !isAssignedInspector && (
+          <div className="inspection-detail-alert inspection-detail-alert--info">
+            L’inspection est actuellement
+            réalisée par{' '}
+            <strong>
+              {
+                inspection.inspector
+                  .firstName
+              }{' '}
+              {
+                inspection.inspector
+                  .lastName
+              }
+            </strong>
+            . Seul cet inspecteur peut
+            enregistrer les réponses.
+          </div>
+        )}
+
       <section className="inspection-detail-summary">
         <article className="inspection-detail-card">
           <CalendarClock size={22} />
+
           <p>Planification</p>
+
           <strong>
             {formatDate(
               inspection.scheduledAt,
             )}
           </strong>
+
           <span>
             Démarrage :{' '}
             {formatDate(
@@ -469,10 +546,13 @@ export function InspectionDetailPage() {
 
         <article className="inspection-detail-card">
           <MapPin size={22} />
+
           <p>Site et zone</p>
+
           <strong>
             {inspection.site.code}
           </strong>
+
           <span>
             {inspection.area ??
               inspection.site.name}
@@ -481,11 +561,20 @@ export function InspectionDetailPage() {
 
         <article className="inspection-detail-card">
           <UserRound size={22} />
+
           <p>Inspecteur</p>
+
           <strong>
-            {inspection.inspector.firstName}{' '}
-            {inspection.inspector.lastName}
+            {
+              inspection.inspector
+                .firstName
+            }{' '}
+            {
+              inspection.inspector
+                .lastName
+            }
           </strong>
+
           <span>
             {
               inspection.inspector
@@ -496,7 +585,9 @@ export function InspectionDetailPage() {
 
         <article className="inspection-detail-card">
           <Gauge size={22} />
+
           <p>Conformité</p>
+
           <strong>
             {inspection.complianceScore ===
             null
@@ -506,8 +597,10 @@ export function InspectionDetailPage() {
                     .complianceScore,
                 )}%`}
           </strong>
+
           <span>
-            Progression : {progressPercent} %
+            Progression :{' '}
+            {progressPercent} %
           </span>
         </article>
       </section>
@@ -515,16 +608,25 @@ export function InspectionDetailPage() {
       <section className="inspection-detail-content">
         <article className="inspection-detail-panel">
           <div className="inspection-detail-panel__heading">
-            <ClipboardCheck size={21} />
+            <ClipboardCheck
+              size={21}
+            />
 
             <div>
-              <h2>Checklist appliquée</h2>
+              <h2>
+                Checklist appliquée
+              </h2>
+
               <p>
                 {
                   inspection.checklist
                     .reference
                 }{' '}
-                — {inspection.checklist.title}
+                —{' '}
+                {
+                  inspection.checklist
+                    .title
+                }
               </p>
             </div>
           </div>
@@ -532,6 +634,7 @@ export function InspectionDetailPage() {
           <dl className="inspection-detail-list">
             <div>
               <dt>Catégorie</dt>
+
               <dd>
                 {
                   inspection.checklist
@@ -542,6 +645,7 @@ export function InspectionDetailPage() {
 
             <div>
               <dt>Version</dt>
+
               <dd>
                 Version{' '}
                 {
@@ -553,6 +657,7 @@ export function InspectionDetailPage() {
 
             <div>
               <dt>Planifiée par</dt>
+
               <dd>
                 {
                   inspection.plannedBy
@@ -566,7 +671,10 @@ export function InspectionDetailPage() {
             </div>
 
             <div>
-              <dt>Questions obligatoires</dt>
+              <dt>
+                Questions obligatoires
+              </dt>
+
               <dd>
                 {
                   inspection.progress
@@ -584,20 +692,25 @@ export function InspectionDetailPage() {
 
         <article className="inspection-detail-panel inspection-detail-progress-panel">
           <div className="inspection-detail-panel__heading">
-            <CheckCircle2 size={21} />
+            <CheckCircle2
+              size={21}
+            />
 
             <div>
               <h2>Avancement</h2>
+
               <p>
-                Questions répondues pendant
-                l’inspection.
+                Questions répondues
+                pendant l’inspection.
               </p>
             </div>
           </div>
 
           <div className="inspection-detail-progress">
             <div>
-              <strong>{progressPercent}%</strong>
+              <strong>
+                {progressPercent}%
+              </strong>
 
               <span>
                 {
@@ -628,7 +741,11 @@ export function InspectionDetailPage() {
         <header className="inspection-questions__header">
           <div>
             <p>Exécution terrain</p>
-            <h2>Questions de l’inspection</h2>
+
+            <h2>
+              Questions de
+              l’inspection
+            </h2>
           </div>
 
           <span>
@@ -661,12 +778,16 @@ export function InspectionDetailPage() {
                     <div>
                       {question.sectionName && (
                         <p>
-                          {question.sectionName}
+                          {
+                            question.sectionName
+                          }
                         </p>
                       )}
 
                       <h3>
-                        {question.questionText}
+                        {
+                          question.questionText
+                        }
                       </h3>
                     </div>
 
@@ -687,40 +808,90 @@ export function InspectionDetailPage() {
 
                   {question.helpText && (
                     <p className="inspection-question__help">
-                      {question.helpText}
+                      {
+                        question.helpText
+                      }
                     </p>
                   )}
 
-                  <div
-                    className={`inspection-question__answer ${
-                      question.answer
-                        ? 'inspection-question__answer--saved'
-                        : ''
-                    }`}
-                  >
-                    <strong>Réponse</strong>
-                    <span>
-                      {getAnswerLabel(question)}
-                    </span>
+                  {canAnswer ? (
+                    <InspectionQuestionForm
+                      key={`${question.id}-${question.answer?.answeredAt ?? 'new'}`}
+                      inspectionId={
+                        inspection.id
+                      }
+                      question={
+                        question
+                      }
+                      onSaved={
+                        handleRefresh
+                      }
+                    />
+                  ) : (
+                    <div
+                      className={`inspection-question__answer ${
+                        question.answer
+                          ? 'inspection-question__answer--saved'
+                          : ''
+                      }`}
+                    >
+                      <strong>
+                        Réponse
+                      </strong>
 
-                    {question.answer
-                      ?.comment && (
-                      <small>
-                        Commentaire :{' '}
-                        {
-                          question.answer
-                            .comment
-                        }
-                      </small>
-                    )}
-                  </div>
+                      <span>
+                        {getAnswerLabel(
+                          question,
+                        )}
+                      </span>
+
+                      {question.answer
+                        ?.comment && (
+                        <small>
+                          Commentaire :{' '}
+                          {
+                            question
+                              .answer
+                              .comment
+                          }
+                        </small>
+                      )}
+
+                      {question.answer
+                        ?.isCompliant !==
+                        null &&
+                        question.answer && (
+                          <small>
+                            Conformité :{' '}
+                            {question
+                              .answer
+                              .isCompliant
+                              ? 'Conforme'
+                              : 'Non conforme'}
+                          </small>
+                          
+                        )}
+                    </div>
+                  )}
                 </div>
               </article>
             ),
           )}
         </div>
       </section>
-
+{canAnswer && (
+  <InspectionCompletionForm
+    inspectionId={inspection.id}
+    defaultSignatureName={`${user?.firstName ?? ''} ${user?.lastName ?? ''}`.trim()}
+    isReady={
+      inspection.progress
+        .answeredRequiredQuestions ===
+      inspection.progress
+        .requiredQuestions
+    }
+    onCompleted={handleRefresh}
+  />
+)}
       {inspection.status ===
         'CANCELLED' &&
         inspection.cancellationReason && (
@@ -740,7 +911,9 @@ export function InspectionDetailPage() {
           <h2>Finalisation</h2>
 
           <p>
-            <strong>Signataire :</strong>{' '}
+            <strong>
+              Signataire :
+            </strong>{' '}
             {inspection.signatureName ??
               'Non renseigné'}
           </p>

@@ -71,3 +71,36 @@ export async function startInspection(
     `/inspections/${inspectionId}/start`,
   )
 }
+export interface SaveInspectionAnswerInput {
+  responseBoolean?: boolean
+  responseText?: string
+  responseNumber?: number
+  selectedOptionId?: number
+  selectedOptionIds?: number[]
+  comment?: string
+}
+
+export async function saveInspectionAnswer(
+  inspectionId: number,
+  questionId: number,
+  input: SaveInspectionAnswerInput,
+): Promise<void> {
+  await api.put(
+    `/inspections/${inspectionId}/answers/${questionId}`,
+    input,
+  )
+}
+export interface CompleteInspectionInput {
+  signatureName: string
+  generalObservation?: string
+}
+
+export async function completeInspection(
+  inspectionId: number,
+  input: CompleteInspectionInput,
+): Promise<void> {
+  await api.patch(
+    `/inspections/${inspectionId}/complete`,
+    input,
+  )
+}
