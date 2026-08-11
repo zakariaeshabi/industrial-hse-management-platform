@@ -10,9 +10,11 @@ import {
   Route,
   Routes,
 } from 'react-router'
-
+import { ChecklistDetailPage } from './pages/ChecklistDetailPage'
+import { CreateChecklistPage } from './pages/CreateChecklistPage'
 import { ProtectedRoute } from './components/auth/ProtectedRoute'
 import { Sidebar } from './components/layout/Sidebar'
+import { ChecklistsPage } from './pages/ChecklistsPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { LoginPage } from './pages/LoginPage'
 
@@ -23,10 +25,6 @@ interface ModulePlaceholderProps {
 }
 
 const placeholderRoutes = [
-  {
-    path: 'checklists',
-    title: 'Gestion des checklists',
-  },
   {
     path: 'inspections',
     title: 'Gestion des inspections',
@@ -126,19 +124,32 @@ function App() {
               element={<DashboardPage />}
             />
 
-            {placeholderRoutes.map(
-              (route) => (
-                <Route
-                  key={route.path}
-                  path={route.path}
-                  element={
-                    <ModulePlaceholder
-                      title={route.title}
-                    />
-                  }
-                />
-              ),
-            )}
+            <Route
+              path="checklists"
+              element={<ChecklistsPage />}
+            />
+
+            <Route
+  path="checklists/new"
+  element={<CreateChecklistPage />}
+/>
+
+            <Route
+  path="checklists/:checklistId"
+  element={<ChecklistDetailPage />}
+/>
+
+            {placeholderRoutes.map((route) => (
+              <Route
+                key={route.path}
+                path={route.path}
+                element={
+                  <ModulePlaceholder
+                    title={route.title}
+                  />
+                }
+              />
+            ))}
 
             <Route
               path="*"
