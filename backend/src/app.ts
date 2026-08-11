@@ -1,4 +1,5 @@
 import cookieParser from 'cookie-parser'
+import { notificationRouter } from './routes/notification.routes'
 import cors from 'cors'
 import express from 'express'
 import { rateLimit } from 'express-rate-limit'
@@ -69,6 +70,10 @@ app.use(
 app.use(
   '/api/v1/corrective-actions',
   correctiveActionRouter,
+)
+app.use(
+  '/api/v1/notifications',
+  notificationRouter,
 )
 
 // Ces gestionnaires doivent toujours rester à la fin.
