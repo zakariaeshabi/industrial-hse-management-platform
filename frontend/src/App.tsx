@@ -6,12 +6,15 @@ import {
   BrowserRouter,
   Link,
   Navigate,
+  Outlet,
   Route,
   Routes,
 } from 'react-router'
 
+import { ProtectedRoute } from './components/auth/ProtectedRoute'
 import { Sidebar } from './components/layout/Sidebar'
 import { DashboardPage } from './pages/DashboardPage'
+import { LoginPage } from './pages/LoginPage'
 
 import './App.css'
 
@@ -21,31 +24,39 @@ interface ModulePlaceholderProps {
 
 const placeholderRoutes = [
   {
-    path: '/checklists',
+    path: 'checklists',
     title: 'Gestion des checklists',
   },
   {
-    path: '/inspections',
+    path: 'inspections',
     title: 'Gestion des inspections',
   },
   {
-    path: '/incidents',
+    path: 'incidents',
     title: 'Déclaration des incidents',
   },
   {
-    path: '/non-conformities',
+    path: 'non-conformities',
     title: 'Suivi des non-conformités',
   },
   {
-    path: '/reports',
+    path: 'corrective-actions',
+    title: 'Actions correctives',
+  },
+  {
+    path: 'notifications',
+    title: 'Centre de notifications',
+  },
+  {
+    path: 'reports',
     title: 'Rapports et exports',
   },
   {
-    path: '/users',
+    path: 'users',
     title: 'Gestion des utilisateurs',
   },
   {
-    path: '/settings',
+    path: 'settings',
     title: 'Paramètres',
   },
 ]
@@ -56,7 +67,10 @@ function ModulePlaceholder({
   return (
     <main className="module-placeholder">
       <div className="module-placeholder__icon">
-        <Construction size={36} aria-hidden="true" />
+        <Construction
+          size={36}
+          aria-hidden="true"
+        />
       </div>
 
       <p className="dashboard-card__eyebrow">
@@ -66,45 +80,78 @@ function ModulePlaceholder({
       <h1>{title}</h1>
 
       <p>
-        Ce module sera développé pendant les prochaines étapes
-        du projet.
+        Ce module sera connecté aux données réelles pendant
+        les prochaines étapes du projet.
       </p>
 
-      <Link className="primary-button" to="/">
-        <ArrowLeft size={18} aria-hidden="true" />
+      <Link
+        className="primary-button"
+        to="/"
+      >
+        <ArrowLeft
+          size={18}
+          aria-hidden="true"
+        />
         Retour au tableau de bord
       </Link>
     </main>
   )
 }
 
+function AppLayout() {
+  return (
+    <div className="app-shell">
+      <Sidebar />
+
+      <div className="app-shell__content">
+        <Outlet />
+      </div>
+    </div>
+  )
+}
+
 function App() {
   return (
     <BrowserRouter>
-      <div className="app-shell">
-        <Sidebar />
+      <Routes>
+        <Route
+          path="/login"
+          element={<LoginPage />}
+        />
 
-        <div className="app-shell__content">
-          <Routes>
-            <Route path="/" element={<DashboardPage />} />
+        <Route element={<ProtectedRoute />}>
+          <Route element={<AppLayout />}>
+            <Route
+              index
+              element={<DashboardPage />}
+            />
 
-            {placeholderRoutes.map((route) => (
-              <Route
-                key={route.path}
-                path={route.path}
-                element={
-                  <ModulePlaceholder title={route.title} />
-                }
-              />
-            ))}
+            {placeholderRoutes.map(
+              (route) => (
+                <Route
+                  key={route.path}
+                  path={route.path}
+                  element={
+                    <ModulePlaceholder
+                      title={route.title}
+                    />
+                  }
+                />
+              ),
+            )}
 
             <Route
               path="*"
-              element={<Navigate replace to="/" />}
+              element={
+                <Navigate
+                  replace
+                  to="/"
+                />
+              }
             />
-          </Routes>
-        </div>
-      </div>
+          </Route>
+        </Route>
+      </Routes>
     </BrowserRouter>
   )
 }

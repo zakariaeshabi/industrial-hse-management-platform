@@ -1,6 +1,12 @@
-export type KpiTone = 'teal' | 'green' | 'amber' | 'red'
+export type KpiTone =
+  | 'teal'
+  | 'green'
+  | 'amber'
+  | 'red'
 
-export type TrendDirection = 'up' | 'down'
+export type TrendDirection =
+  | 'up'
+  | 'down'
 
 export type KpiIconName =
   | 'clipboard-check'
@@ -13,9 +19,10 @@ export interface KpiMetric {
   label: string
   value: number
   unit?: string
-  trend: number
-  trendDirection: TrendDirection
-  comparison: string
+  trend?: number
+  trendDirection?: TrendDirection
+  comparison?: string
+  helperText?: string
   tone: KpiTone
   icon: KpiIconName
 }
@@ -25,7 +32,11 @@ export interface CompliancePoint {
   rate: number
 }
 
-export type RiskLevel = 'low' | 'moderate' | 'high' | 'critical'
+export type RiskLevel =
+  | 'low'
+  | 'moderate'
+  | 'high'
+  | 'critical'
 
 export interface RiskCell {
   probability: number
@@ -34,7 +45,10 @@ export interface RiskCell {
   level: RiskLevel
 }
 
-export type InspectionStatus = 'Terminée' | 'En cours' | 'Planifiée'
+export type InspectionStatus =
+  | 'Terminée'
+  | 'En cours'
+  | 'Planifiée'
 
 export interface Inspection {
   id: string
@@ -44,4 +58,44 @@ export interface Inspection {
   date: string
   status: InspectionStatus
   score: number | null
+}
+
+export interface DashboardSummary {
+  inspections: {
+    total: number
+    planned: number
+    inProgress: number
+    completed: number
+    cancelled: number
+    averageComplianceScore:
+      | number
+      | null
+  }
+
+  incidents: {
+    total: number
+    active: number
+    critical: number
+    resolved: number
+    closed: number
+  }
+
+  nonConformities: {
+    total: number
+    active: number
+    critical: number
+    overdue: number
+    closed: number
+  }
+
+  correctiveActions: {
+    total: number
+    active: number
+    overdue: number
+    pendingVerification: number
+    completed: number
+  }
+
+  unreadNotifications: number
+  generatedAt: string
 }
