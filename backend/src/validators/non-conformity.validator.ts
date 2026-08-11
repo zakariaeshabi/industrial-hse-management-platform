@@ -209,3 +209,35 @@ export type NonConformityIdParams =
   z.infer<
     typeof nonConformityIdParamsSchema
   >
+
+  export const closeNonConformitySchema = z
+  .object({
+    rootCause: z
+      .string()
+      .trim()
+      .min(
+        5,
+        'La cause racine doit contenir au moins 5 caractères.',
+      )
+      .max(
+        10000,
+        'La cause racine est trop longue.',
+      ),
+
+    closureComment: z
+      .string()
+      .trim()
+      .min(
+        5,
+        'Le commentaire de clôture doit contenir au moins 5 caractères.',
+      )
+      .max(
+        10000,
+        'Le commentaire de clôture est trop long.',
+      ),
+  })
+  .strict()
+
+export type CloseNonConformityBody = z.infer<
+  typeof closeNonConformitySchema
+>

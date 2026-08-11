@@ -1,6 +1,7 @@
 import { Router } from 'express'
 
 import {
+  closeNonConformityController,
   createNonConformityController,
   getNonConformityDetailController,
   listNonConformitiesController,
@@ -13,6 +14,7 @@ import {
   validateQuery,
 } from '../middlewares/validateRequest'
 import {
+  closeNonConformitySchema,
   createNonConformitySchema,
   listNonConformitiesQuerySchema,
   nonConformityIdParamsSchema,
@@ -20,25 +22,53 @@ import {
 
 export const nonConformityRouter = Router()
 
-nonConformityRouter.use(authenticateAccessToken)
+nonConformityRouter.use(
+  authenticateAccessToken,
+)
 
 nonConformityRouter.get(
   '/',
-  requirePermission('non_conformities.view'),
-  validateQuery(listNonConformitiesQuerySchema),
+  requirePermission(
+    'non_conformities.view',
+  ),
+  validateQuery(
+    listNonConformitiesQuerySchema,
+  ),
   listNonConformitiesController,
 )
 
 nonConformityRouter.get(
   '/:nonConformityId',
-  requirePermission('non_conformities.view'),
-  validateParams(nonConformityIdParamsSchema),
+  requirePermission(
+    'non_conformities.view',
+  ),
+  validateParams(
+    nonConformityIdParamsSchema,
+  ),
   getNonConformityDetailController,
+)
+
+nonConformityRouter.patch(
+  '/:nonConformityId/close',
+  requirePermission(
+    'non_conformities.close',
+  ),
+  validateParams(
+    nonConformityIdParamsSchema,
+  ),
+  validateBody(
+    closeNonConformitySchema,
+  ),
+  closeNonConformityController,
 )
 
 nonConformityRouter.post(
   '/',
-  requirePermission('non_conformities.create'),
-  validateBody(createNonConformitySchema),
+  requirePermission(
+    'non_conformities.create',
+  ),
+  validateBody(
+    createNonConformitySchema,
+  ),
   createNonConformityController,
 )
