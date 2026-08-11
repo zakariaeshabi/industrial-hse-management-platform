@@ -14,8 +14,10 @@ interface CurrentUserRow extends RowDataPacket {
   role_id: number
   role_code: string
   role_name: string
+  site_id: number
   site_code: string
   site_name: string
+  site_location: string | null
   is_active: number
 }
 
@@ -41,8 +43,10 @@ export async function getCurrentUserProfile(
           u.is_active,
           r.code AS role_code,
           r.name AS role_name,
+          s.id AS site_id,
           s.code AS site_code,
-          s.name AS site_name
+          s.name AS site_name,
+          s.location AS site_location
         FROM users AS u
         INNER JOIN roles AS r
           ON r.id = u.role_id
@@ -85,14 +89,21 @@ export async function getCurrentUserProfile(
     email: user.email,
     jobTitle: user.job_title,
     department: user.department,
+    isActive: Boolean(user.is_active),
+
     role: {
+      id: user.role_id,
       code: user.role_code,
       name: user.role_name,
     },
+
     site: {
+      id: user.site_id,
       code: user.site_code,
       name: user.site_name,
+      location: user.site_location,
     },
+
     permissions: permissionRows.map(
       (permission) => permission.code,
     ),
