@@ -1,3 +1,4 @@
+import { dashboardRouter } from './routes/dashboard.routes'
 import cookieParser from 'cookie-parser'
 import { notificationRouter } from './routes/notification.routes'
 import cors from 'cors'
@@ -75,7 +76,10 @@ app.use(
   '/api/v1/notifications',
   notificationRouter,
 )
-
+app.use(
+  '/api/v1/dashboard',
+  dashboardRouter,
+)
 // Ces gestionnaires doivent toujours rester à la fin.
 app.use(notFoundHandler)
 app.use(errorHandler)
