@@ -6,6 +6,7 @@ import helmet from 'helmet'
 import { incidentRouter } from './routes/incident.routes'
 import { nonConformityRouter } from './routes/non-conformity.routes'
 import { env } from './config/env'
+import { correctiveActionRouter } from './routes/corrective-action.routes'
 import {
   errorHandler,
   notFoundHandler,
@@ -64,6 +65,10 @@ app.use('/api/v1/incidents', incidentRouter)
 app.use(
   '/api/v1/non-conformities',
   nonConformityRouter,
+)
+app.use(
+  '/api/v1/corrective-actions',
+  correctiveActionRouter,
 )
 
 // Ces gestionnaires doivent toujours rester à la fin.
