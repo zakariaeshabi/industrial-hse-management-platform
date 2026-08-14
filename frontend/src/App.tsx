@@ -11,6 +11,8 @@ import {
   Route,
   Routes,
 } from 'react-router'
+import { CreateIncidentPage } from './pages/CreateIncidentPage'
+import { IncidentsPage } from './pages/IncidentsPage'
 import { NotificationsPage } from './pages/NotificationsPage'
 import { InspectionDetailPage } from './pages/InspectionDetailPage'
 import { CreateInspectionPage } from './pages/CreateInspectionPage'
@@ -30,10 +32,6 @@ interface ModulePlaceholderProps {
 }
 
 const placeholderRoutes = [
-  {
-    path: 'incidents',
-    title: 'Déclaration des incidents',
-  },
   {
     path: 'non-conformities',
     title: 'Suivi des non-conformités',
@@ -130,7 +128,10 @@ function App() {
               path="checklists/new"
               element={<CreateChecklistPage />}
             />
-
+<Route
+  path="incidents/new"
+  element={<CreateIncidentPage />}
+/>
             <Route
               path="checklists/:checklistId"
               element={<ChecklistDetailPage />}
@@ -150,7 +151,10 @@ function App() {
   path="inspections/new"
   element={<CreateInspectionPage />}
 />
-
+<Route
+  path="incidents"
+  element={<IncidentsPage />}
+/>
             <Route
   path="inspections/:inspectionId"
   element={<InspectionDetailPage />}
