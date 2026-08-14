@@ -73,6 +73,10 @@
   gap: 11px;
 }
 
+.incidents-filters > * {
+  min-width: 0;
+}
+
 .incidents-search {
   min-height: 46px;
   display: flex;
@@ -441,7 +445,7 @@
   opacity: 0.45;
 }
 
-@media (max-width: 1250px) {
+@media (max-width: 1700px) {
   .incidents-filters {
     grid-template-columns:
       repeat(3, minmax(0, 1fr));
@@ -449,6 +453,11 @@
 
   .incidents-search {
     grid-column: span 3;
+  }
+
+  .incidents-filter-button,
+  .incidents-reset-button {
+    width: 100%;
   }
 
   .incident-card {
