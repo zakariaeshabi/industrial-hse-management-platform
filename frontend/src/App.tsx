@@ -10,11 +10,13 @@ import {
   Route,
   Routes,
 } from 'react-router'
-
+import { CreateCorrectiveActionPage } from './pages/CreateCorrectiveActionPage'
 import { ProtectedRoute } from './components/auth/ProtectedRoute'
 import { Sidebar } from './components/layout/Sidebar'
 import { ChecklistDetailPage } from './pages/ChecklistDetailPage'
 import { ChecklistsPage } from './pages/ChecklistsPage'
+import { CorrectiveActionDetailPage } from './pages/CorrectiveActionDetailPage'
+import { CorrectiveActionsPage } from './pages/CorrectiveActionsPage'
 import { CreateChecklistPage } from './pages/CreateChecklistPage'
 import { CreateIncidentPage } from './pages/CreateIncidentPage'
 import { CreateInspectionPage } from './pages/CreateInspectionPage'
@@ -35,10 +37,6 @@ interface ModulePlaceholderProps {
 }
 
 const placeholderRoutes = [
-  {
-    path: 'corrective-actions',
-    title: 'Actions correctives',
-  },
   {
     path: 'reports',
     title: 'Rapports et exports',
@@ -173,6 +171,21 @@ function App() {
               path="non-conformities/:nonConformityId"
               element={<NonConformityDetailPage />}
             />
+
+           <Route
+  path="corrective-actions"
+  element={<CorrectiveActionsPage />}
+/>
+
+<Route
+  path="corrective-actions/new"
+  element={<CreateCorrectiveActionPage />}
+/>
+
+<Route
+  path="corrective-actions/:correctiveActionId"
+  element={<CorrectiveActionDetailPage />}
+/>
 
             <Route
               path="notifications"
