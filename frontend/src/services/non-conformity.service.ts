@@ -1,9 +1,12 @@
 import type { ApiResponse } from '../types/auth'
 import type {
   CreateNonConformityInput,
+  NonConformityDetail,
+  NonConformityDetailResult,
   NonConformityFilters,
   NonConformityListResult,
 } from '../types/non-conformity'
+
 import { api } from './api'
 
 interface CreatedNonConformityResult {
@@ -23,13 +26,15 @@ export async function fetchNonConformities(
       page: filters.page,
       limit: filters.limit,
       search:
-        filters.search?.trim() || undefined,
+        filters.search?.trim() ||
+        undefined,
       status: filters.status,
       severity: filters.severity,
       riskLevel: filters.riskLevel,
       overdue: filters.overdue,
       siteId: filters.siteId,
-      assignedToId: filters.assignedToId,
+      assignedToId:
+        filters.assignedToId,
     },
   })
 
@@ -42,6 +47,18 @@ export async function createNonConformity(
   const response = await api.post<
     ApiResponse<CreatedNonConformityResult>
   >('/non-conformities', input)
+
+  return response.data.data.nonConformity
+}
+
+export async function fetchNonConformityDetail(
+  nonConformityId: number,
+): Promise<NonConformityDetail> {
+  const response = await api.get<
+    ApiResponse<NonConformityDetailResult>
+  >(
+    `/non-conformities/${nonConformityId}`,
+  )
 
   return response.data.data.nonConformity
 }

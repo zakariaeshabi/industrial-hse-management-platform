@@ -15,6 +15,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 
 import { useAuth } from '../hooks/useAuth'
+
 import { fetchNonConformities } from '../services/non-conformity.service'
 import type {
   NonConformityFilters,
@@ -124,7 +125,7 @@ export function NonConformitiesPage() {
           <h1>Suivi des non-conformités</h1>
           <span>Centralisez les écarts, surveillez les échéances et pilotez leur traitement.</span>
         </div>
-       <div className="non-conformities-header__actions">
+<div className="non-conformities-header__actions">
   {canCreate && (
     <button
       className="primary-button"
@@ -141,8 +142,7 @@ export function NonConformitiesPage() {
   <div className="non-conformities-header__icon">
     <AlertOctagon size={31} />
   </div>
-</div>
-      </header>
+</div>      </header>
 
       <section className="non-conformities-toolbar">
         <div className="non-conformities-toolbar__title"><Filter size={19} /><strong>Filtres</strong></div>
@@ -177,7 +177,31 @@ export function NonConformitiesPage() {
           {items.map((item) => <article className="non-conformity-card" key={item.id}>
             <div className="non-conformity-card__main"><strong>{item.reference}</strong><h3>{item.title}</h3><p>{item.description}</p><div><span className={`nc-severity nc-severity--${item.severity.toLowerCase()}`}>{severityLabels[item.severity]}</span><span className={`nc-status nc-status--${item.status.toLowerCase()}`}>{statusLabels[item.status]}</span>{item.isOverdue && <span className="nc-overdue">En retard</span>}</div></div>
             <div className="non-conformity-card__info"><span><MapPin size={17} /><span><b>Site / zone</b>{item.site.code}{item.area ? ` · ${item.area}` : ''}</span></span><span><CalendarClock size={17} /><span><b>Échéance</b>{formatDate(item.dueDate)}</span></span><span><UserRound size={17} /><span><b>Responsable</b>{item.assignedTo ? `${item.assignedTo.firstName ?? ''} ${item.assignedTo.lastName ?? ''}`.trim() : 'Non affecté'}</span></span></div>
-            <div className="non-conformity-card__risk"><span className={`nc-risk nc-risk--${item.riskLevel.toLowerCase()}`}>{riskLabels[item.riskLevel]}</span><small>Risque</small>{item.requirementReference && <p>{item.requirementReference}</p>}</div>
+           <div className="non-conformity-card__risk">
+  <span
+    className={`nc-risk nc-risk--${item.riskLevel.toLowerCase()}`}
+  >
+    {riskLabels[item.riskLevel]}
+  </span>
+
+  <small>Risque</small>
+
+  {item.requirementReference && (
+    <p>{item.requirementReference}</p>
+  )}
+
+  <button
+    className="nc-detail-button"
+    type="button"
+    onClick={() =>
+      navigate(
+        `/non-conformities/${item.id}`,
+      )
+    }
+  >
+    Voir la fiche
+  </button>
+</div>
           </article>)}
         </div>}
 

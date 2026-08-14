@@ -10,21 +10,23 @@ import {
   Route,
   Routes,
 } from 'react-router'
-import { CreateNonConformityPage } from './pages/CreateNonConformityPage'
-import { CreateIncidentPage } from './pages/CreateIncidentPage'
-import { IncidentsPage } from './pages/IncidentsPage'
-import { NotificationsPage } from './pages/NotificationsPage'
-import { InspectionDetailPage } from './pages/InspectionDetailPage'
-import { CreateInspectionPage } from './pages/CreateInspectionPage'
+
 import { ProtectedRoute } from './components/auth/ProtectedRoute'
 import { Sidebar } from './components/layout/Sidebar'
 import { ChecklistDetailPage } from './pages/ChecklistDetailPage'
 import { ChecklistsPage } from './pages/ChecklistsPage'
 import { CreateChecklistPage } from './pages/CreateChecklistPage'
+import { CreateIncidentPage } from './pages/CreateIncidentPage'
+import { CreateInspectionPage } from './pages/CreateInspectionPage'
+import { CreateNonConformityPage } from './pages/CreateNonConformityPage'
 import { DashboardPage } from './pages/DashboardPage'
+import { IncidentsPage } from './pages/IncidentsPage'
+import { InspectionDetailPage } from './pages/InspectionDetailPage'
 import { InspectionsPage } from './pages/InspectionsPage'
 import { LoginPage } from './pages/LoginPage'
 import { NonConformitiesPage } from './pages/NonConformitiesPage'
+import { NonConformityDetailPage } from './pages/NonConformityDetailPage'
+import { NotificationsPage } from './pages/NotificationsPage'
 
 import './App.css'
 
@@ -82,6 +84,7 @@ function ModulePlaceholder({
           size={18}
           aria-hidden="true"
         />
+
         Retour au tableau de bord
       </Link>
     </main>
@@ -125,10 +128,7 @@ function App() {
               path="checklists/new"
               element={<CreateChecklistPage />}
             />
-<Route
-  path="incidents/new"
-  element={<CreateIncidentPage />}
-/>
+
             <Route
               path="checklists/:checklistId"
               element={<ChecklistDetailPage />}
@@ -140,37 +140,53 @@ function App() {
             />
 
             <Route
-  path="notifications"
-  element={<NotificationsPage />}
-/>
+              path="inspections/new"
+              element={<CreateInspectionPage />}
+            />
 
-           <Route
-  path="inspections/new"
-  element={<CreateInspectionPage />}
-/>
-<Route
-  path="incidents"
-  element={<IncidentsPage />}
-/>
             <Route
               path="inspections/:inspectionId"
               element={<InspectionDetailPage />}
             />
 
             <Route
+              path="incidents"
+              element={<IncidentsPage />}
+            />
+
+            <Route
+              path="incidents/new"
+              element={<CreateIncidentPage />}
+            />
+
+            <Route
               path="non-conformities"
               element={<NonConformitiesPage />}
             />
+
             <Route
               path="non-conformities/new"
               element={<CreateNonConformityPage />}
             />
+
+            <Route
+              path="non-conformities/:nonConformityId"
+              element={<NonConformityDetailPage />}
+            />
+
+            <Route
+              path="notifications"
+              element={<NotificationsPage />}
+            />
+
             {placeholderRoutes.map((route) => (
               <Route
                 key={route.path}
                 path={route.path}
                 element={
-                  <ModulePlaceholder title={route.title} />
+                  <ModulePlaceholder
+                    title={route.title}
+                  />
                 }
               />
             ))}
