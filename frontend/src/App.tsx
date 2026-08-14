@@ -1,4 +1,3 @@
-
 import {
   ArrowLeft,
   Construction,
@@ -11,6 +10,7 @@ import {
   Route,
   Routes,
 } from 'react-router'
+import { CreateNonConformityPage } from './pages/CreateNonConformityPage'
 import { CreateIncidentPage } from './pages/CreateIncidentPage'
 import { IncidentsPage } from './pages/IncidentsPage'
 import { NotificationsPage } from './pages/NotificationsPage'
@@ -161,7 +161,10 @@ function App() {
               path="non-conformities"
               element={<NonConformitiesPage />}
             />
-
+            <Route
+              path="non-conformities/new"
+              element={<CreateNonConformityPage />}
+            />
             {placeholderRoutes.map((route) => (
               <Route
                 key={route.path}

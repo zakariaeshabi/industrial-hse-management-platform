@@ -1,4 +1,7 @@
-export type NonConformitySeverity = 'MINOR' | 'MAJOR' | 'CRITICAL'
+export type NonConformitySeverity =
+  | 'MINOR'
+  | 'MAJOR'
+  | 'CRITICAL'
 
 export type NonConformityRiskLevel =
   | 'LOW'
@@ -37,17 +40,42 @@ export interface NonConformityListItem {
   dueDate: string | null
   status: NonConformityStatus
   isOverdue: boolean
-  inspection: { id: number; reference: string | null } | null
-  incident: { id: number; reference: string | null } | null
-  site: { id: number; code: string; name: string }
-  detectedBy: { id: number; firstName: string; lastName: string }
-  assignedTo: { id: number; firstName: string | null; lastName: string | null } | null
+
+  inspection: {
+    id: number
+    reference: string | null
+  } | null
+
+  incident: {
+    id: number
+    reference: string | null
+  } | null
+
+  site: {
+    id: number
+    code: string
+    name: string
+  }
+
+  detectedBy: {
+    id: number
+    firstName: string
+    lastName: string
+  }
+
+  assignedTo: {
+    id: number
+    firstName: string | null
+    lastName: string | null
+  } | null
+
   createdAt: string
   updatedAt: string
 }
 
 export interface NonConformityListResult {
   nonConformities: NonConformityListItem[]
+
   pagination: {
     page: number
     limit: number
@@ -56,4 +84,17 @@ export interface NonConformityListResult {
     hasPreviousPage: boolean
     hasNextPage: boolean
   }
+}
+
+export interface CreateNonConformityInput {
+  reference: string
+  siteId: number
+  title: string
+  description: string
+  requirementReference?: string
+  severity: NonConformitySeverity
+  riskLevel: NonConformityRiskLevel
+  area?: string
+  assignedToId?: number
+  dueDate?: string
 }

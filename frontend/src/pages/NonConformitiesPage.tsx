@@ -6,12 +6,15 @@ import {
   CircleAlert,
   Filter,
   MapPin,
+  Plus,
   RefreshCw,
   Search,
   UserRound,
 } from 'lucide-react'
 import { useEffect, useState, type FormEvent } from 'react'
+import { useNavigate } from 'react-router'
 
+import { useAuth } from '../hooks/useAuth'
 import { fetchNonConformities } from '../services/non-conformity.service'
 import type {
   NonConformityFilters,
@@ -20,6 +23,7 @@ import type {
   NonConformityStatus,
 } from '../types/non-conformity'
 import './NonConformitiesPage.css'
+import './NonConformitiesActions.css'
 
 const initialFilters: NonConformityFilters = {
   page: 1,
@@ -60,6 +64,13 @@ function formatDate(value: string | null) {
 }
 
 export function NonConformitiesPage() {
+    const navigate = useNavigate()
+  const { user } = useAuth()
+
+  const canCreate =
+    user?.permissions.includes(
+      'non_conformities.create',
+    ) ?? false
   const [filters, setFilters] = useState(initialFilters)
   const [searchInput, setSearchInput] = useState('')
   const [result, setResult] = useState<Awaited<ReturnType<typeof fetchNonConformities>> | null>(null)
@@ -67,10 +78,10 @@ export function NonConformitiesPage() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [refreshKey, setRefreshKey] = useState(0)
 
- useEffect(() => {
-  let cancelled = false
+  useEffect(() => {
+    let cancelled = false
 
-  fetchNonConformities(filters)
+    fetchNonConformities(filters)
       .then((data) => {
         if (!cancelled) {
           setResult(data)
@@ -113,7 +124,24 @@ export function NonConformitiesPage() {
           <h1>Suivi des non-conformités</h1>
           <span>Centralisez les écarts, surveillez les échéances et pilotez leur traitement.</span>
         </div>
-        <div className="non-conformities-header__icon"><AlertOctagon size={31} /></div>
+       <div className="non-conformities-header__actions">
+  {canCreate && (
+    <button
+      className="primary-button"
+      type="button"
+      onClick={() =>
+        navigate('/non-conformities/new')
+      }
+    >
+      <Plus size={19} />
+      Créer une non-conformité
+    </button>
+  )}
+
+  <div className="non-conformities-header__icon">
+    <AlertOctagon size={31} />
+  </div>
+</div>
       </header>
 
       <section className="non-conformities-toolbar">

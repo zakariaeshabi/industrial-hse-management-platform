@@ -1,0 +1,17 @@
+.non-conformities-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+@media (max-width: 720px) {
+  .non-conformities-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .non-conformities-header__actions,
+  .non-conformities-header__actions .primary-button {
+    width: 100%;
+  }
+}
