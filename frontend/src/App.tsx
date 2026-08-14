@@ -24,6 +24,7 @@ import { CreateChecklistPage } from './pages/CreateChecklistPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { InspectionsPage } from './pages/InspectionsPage'
 import { LoginPage } from './pages/LoginPage'
+import { NonConformitiesPage } from './pages/NonConformitiesPage'
 
 import './App.css'
 
@@ -32,10 +33,6 @@ interface ModulePlaceholderProps {
 }
 
 const placeholderRoutes = [
-  {
-    path: 'non-conformities',
-    title: 'Suivi des non-conformités',
-  },
   {
     path: 'corrective-actions',
     title: 'Actions correctives',
@@ -156,9 +153,14 @@ function App() {
   element={<IncidentsPage />}
 />
             <Route
-  path="inspections/:inspectionId"
-  element={<InspectionDetailPage />}
-/>
+              path="inspections/:inspectionId"
+              element={<InspectionDetailPage />}
+            />
+
+            <Route
+              path="non-conformities"
+              element={<NonConformitiesPage />}
+            />
 
             {placeholderRoutes.map((route) => (
               <Route
