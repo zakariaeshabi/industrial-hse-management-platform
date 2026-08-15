@@ -3,6 +3,7 @@ import {
   ClipboardCheck,
   FileText,
   LayoutDashboard,
+  ListChecks,
   LogOut,
   MapPin,
   Search,
@@ -53,6 +54,11 @@ const navigationItems: NavigationItem[] = [
     icon: CircleX,
   },
   {
+    label: 'Actions correctives',
+    path: '/corrective-actions',
+    icon: ListChecks,
+  },
+  {
     label: 'Rapports',
     path: '/reports',
     icon: FileText,
@@ -68,11 +74,15 @@ export function Sidebar() {
   const navigate = useNavigate()
   const { user, logout } = useAuth()
 
-  const [isLoggingOut, setIsLoggingOut] =
-    useState(false)
+  const [
+    isLoggingOut,
+    setIsLoggingOut,
+  ] = useState(false)
 
   const handleLogout = async () => {
-    if (isLoggingOut) return
+    if (isLoggingOut) {
+      return
+    }
 
     setIsLoggingOut(true)
 
@@ -112,7 +122,10 @@ export function Sidebar() {
 
         <div>
           <strong>JFC2 HSE</strong>
-          <span>Safety Management</span>
+
+          <span>
+            Safety Management
+          </span>
         </div>
       </div>
 
@@ -120,31 +133,38 @@ export function Sidebar() {
         className="sidebar__navigation"
         aria-label="Navigation principale"
       >
-        {navigationItems.map((item) => {
-          const Icon = item.icon
+        {navigationItems.map(
+          (item) => {
+            const Icon = item.icon
 
-          return (
-            <NavLink
-              className={({ isActive }) =>
-                `sidebar__link ${
-                  isActive
-                    ? 'sidebar__link--active'
-                    : ''
-                }`
-              }
-              end={item.path === '/'}
-              key={item.path}
-              to={item.path}
-            >
-              <Icon
-                size={20}
-                strokeWidth={1.9}
-                aria-hidden="true"
-              />
-              <span>{item.label}</span>
-            </NavLink>
-          )
-        })}
+            return (
+              <NavLink
+                className={({
+                  isActive,
+                }) =>
+                  `sidebar__link ${
+                    isActive
+                      ? 'sidebar__link--active'
+                      : ''
+                  }`
+                }
+                end={item.path === '/'}
+                key={item.path}
+                to={item.path}
+              >
+                <Icon
+                  size={20}
+                  strokeWidth={1.9}
+                  aria-hidden="true"
+                />
+
+                <span>
+                  {item.label}
+                </span>
+              </NavLink>
+            )
+          },
+        )}
       </nav>
 
       <div className="sidebar__footer">
@@ -155,8 +175,13 @@ export function Sidebar() {
           />
 
           <div>
-            <span>Site industriel</span>
-            <strong>{siteLabel}</strong>
+            <span>
+              Site industriel
+            </span>
+
+            <strong>
+              {siteLabel}
+            </strong>
           </div>
         </div>
 
@@ -168,6 +193,7 @@ export function Sidebar() {
             size={19}
             aria-hidden="true"
           />
+
           <span>Paramètres</span>
         </NavLink>
 
