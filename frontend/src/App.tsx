@@ -13,6 +13,7 @@ import {
 
 import { ProtectedRoute } from './components/auth/ProtectedRoute'
 import { Sidebar } from './components/layout/Sidebar'
+import { ScrollToTop } from './components/navigation/ScrollToTop'
 import { ChecklistDetailPage } from './pages/ChecklistDetailPage'
 import { ChecklistsPage } from './pages/ChecklistsPage'
 import { CorrectiveActionDetailPage } from './pages/CorrectiveActionDetailPage'
@@ -22,6 +23,7 @@ import { CreateCorrectiveActionPage } from './pages/CreateCorrectiveActionPage'
 import { CreateIncidentPage } from './pages/CreateIncidentPage'
 import { CreateInspectionPage } from './pages/CreateInspectionPage'
 import { CreateNonConformityPage } from './pages/CreateNonConformityPage'
+import { CreateUserPage } from './pages/CreateUserPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { IncidentsPage } from './pages/IncidentsPage'
 import { InspectionDetailPage } from './pages/InspectionDetailPage'
@@ -31,6 +33,7 @@ import { NonConformitiesPage } from './pages/NonConformitiesPage'
 import { NonConformityDetailPage } from './pages/NonConformityDetailPage'
 import { NotificationsPage } from './pages/NotificationsPage'
 import { ReportsPage } from './pages/ReportsPage'
+import { UsersPage } from './pages/UsersPage'
 
 import './App.css'
 
@@ -39,10 +42,6 @@ interface ModulePlaceholderProps {
 }
 
 const placeholderRoutes = [
-  {
-    path: 'users',
-    title: 'Gestion des utilisateurs',
-  },
   {
     path: 'settings',
     title: 'Paramètres',
@@ -68,8 +67,8 @@ function ModulePlaceholder({
       <h1>{title}</h1>
 
       <p>
-        Ce module sera connecté aux données réelles pendant
-        les prochaines étapes du projet.
+        Ce module sera connecté aux données réelles
+        pendant les prochaines étapes du projet.
       </p>
 
       <Link
@@ -80,7 +79,6 @@ function ModulePlaceholder({
           size={18}
           aria-hidden="true"
         />
-
         Retour au tableau de bord
       </Link>
     </main>
@@ -102,6 +100,8 @@ function AppLayout() {
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
+
       <Routes>
         <Route
           path="/login"
@@ -186,13 +186,23 @@ function App() {
             />
 
             <Route
-              path="notifications"
-              element={<NotificationsPage />}
+              path="reports"
+              element={<ReportsPage />}
             />
 
             <Route
-              path="reports"
-              element={<ReportsPage />}
+              path="users"
+              element={<UsersPage />}
+            />
+
+            <Route
+              path="users/new"
+              element={<CreateUserPage />}
+            />
+
+            <Route
+              path="notifications"
+              element={<NotificationsPage />}
             />
 
             {placeholderRoutes.map((route) => (

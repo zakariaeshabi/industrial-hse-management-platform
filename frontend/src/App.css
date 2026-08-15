@@ -1194,3 +1194,60 @@
   color: #64748b;
   font-weight: 700;
 }
+.inspection-name--button {
+  width: 100%;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.inspection-name--button:hover strong {
+  color: var(--color-teal-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.status-badge--cancelled {
+  color: var(--color-danger);
+  background: var(--color-danger-soft);
+  border-color: rgba(204, 70, 67, 0.18);
+}
+
+.inspection-table-state {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  min-height: 130px;
+  color: var(--color-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.inspection-table-state--error {
+  color: var(--color-danger);
+}
+
+.inspection-table-state .primary-button,
+.inspection-table-state .secondary-button {
+  min-height: 38px;
+}
+
+.dashboard-table-spin {
+  animation: dashboard-table-spin 800ms linear infinite;
+}
+
+@keyframes dashboard-table-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .inspection-table-state {
+    flex-direction: column;
+  }
+}

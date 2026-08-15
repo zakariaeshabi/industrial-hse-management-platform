@@ -1,22 +1,120 @@
-import { ChevronRight, SlidersHorizontal } from 'lucide-react'
+import {
+  ChevronRight,
+  CircleAlert,
+  LoaderCircle,
+  SlidersHorizontal,
+} from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router'
 
-import { recentInspections } from '../../data/dashboardData'
-import type { InspectionStatus } from '../../types/dashboard'
+import { fetchInspections } from '../../services/inspection.service'
+import type {
+  InspectionFilters,
+  InspectionStatus,
+} from '../../types/inspection'
 
-const statusClasses: Record<InspectionStatus, string> = {
-  Terminée: 'status-badge--completed',
-  'En cours': 'status-badge--progress',
-  Planifiée: 'status-badge--planned',
+const dashboardFilters: InspectionFilters = {
+  page: 1,
+  limit: 4,
+  status: 'all',
 }
 
-const getScoreClass = (score: number) => {
-  if (score >= 90) return 'inspection-score--excellent'
-  if (score >= 75) return 'inspection-score--warning'
+const statusLabels: Record<InspectionStatus, string> = {
+  PLANNED: 'Planifiée',
+  IN_PROGRESS: 'En cours',
+  COMPLETED: 'Terminée',
+  CANCELLED: 'Annulée',
+}
+
+const statusClasses: Record<InspectionStatus, string> = {
+  PLANNED: 'status-badge--planned',
+  IN_PROGRESS: 'status-badge--progress',
+  COMPLETED: 'status-badge--completed',
+  CANCELLED: 'status-badge--cancelled',
+}
+
+const dateFormatter = new Intl.DateTimeFormat('fr-FR', {
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+})
+
+function formatDate(value: string) {
+  const date = new Date(value)
+
+  return Number.isNaN(date.getTime())
+    ? 'Date invalide'
+    : dateFormatter.format(date)
+}
+
+function getScoreClass(score: number) {
+  if (score >= 90) {
+    return 'inspection-score--excellent'
+  }
+
+  if (score >= 75) {
+    return 'inspection-score--warning'
+  }
 
   return 'inspection-score--critical'
 }
 
 export function RecentInspections() {
+  const navigate = useNavigate()
+
+  const [result, setResult] = useState<
+    Awaited<ReturnType<typeof fetchInspections>> | null
+  >(null)
+
+  const [isLoading, setIsLoading] = useState(true)
+  const [errorMessage, setErrorMessage] = useState<string | null>(
+    null,
+  )
+  const [refreshKey, setRefreshKey] = useState(0)
+
+  useEffect(() => {
+    let cancelled = false
+
+    fetchInspections(dashboardFilters)
+      .then((data) => {
+        if (cancelled) {
+          return
+        }
+
+        setResult(data)
+        setErrorMessage(null)
+      })
+      .catch((error: unknown) => {
+        console.error(
+          'Chargement des inspections récentes impossible :',
+          error,
+        )
+
+        if (!cancelled) {
+          setErrorMessage(
+            'Impossible de charger les inspections récentes.',
+          )
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setIsLoading(false)
+        }
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [refreshKey])
+
+  const handleRetry = () => {
+    setIsLoading(true)
+    setErrorMessage(null)
+    setRefreshKey((current) => current + 1)
+  }
+
+  const inspections = result?.inspections ?? []
+
   return (
     <section
       className="dashboard-card recent-inspections"
@@ -36,9 +134,13 @@ export function RecentInspections() {
         <button
           className="secondary-button"
           type="button"
-          aria-label="Filtrer les inspections"
+          aria-label="Afficher et filtrer les inspections"
+          onClick={() => navigate('/inspections')}
         >
-          <SlidersHorizontal size={17} aria-hidden="true" />
+          <SlidersHorizontal
+            size={17}
+            aria-hidden="true"
+          />
           Filtrer
         </button>
       </div>
@@ -54,62 +156,148 @@ export function RecentInspections() {
               <th scope="col">Statut</th>
               <th scope="col">Conformité</th>
               <th scope="col">
-                <span className="sr-only">Consulter</span>
+                <span className="sr-only">
+                  Consulter
+                </span>
               </th>
             </tr>
           </thead>
 
           <tbody>
-            {recentInspections.map((inspection) => (
-              <tr key={inspection.id}>
-                <td>
-                  <div className="inspection-name">
-                    <strong>{inspection.title}</strong>
-                    <span>{inspection.id}</span>
+            {isLoading ? (
+              <tr>
+                <td colSpan={7}>
+                  <div className="inspection-table-state">
+                    <LoaderCircle
+                      className="dashboard-table-spin"
+                      size={25}
+                      aria-hidden="true"
+                    />
+                    <span>
+                      Chargement des inspections...
+                    </span>
                   </div>
                 </td>
+              </tr>
+            ) : errorMessage ? (
+              <tr>
+                <td colSpan={7}>
+                  <div className="inspection-table-state inspection-table-state--error">
+                    <CircleAlert
+                      size={23}
+                      aria-hidden="true"
+                    />
 
-                <td>{inspection.zone}</td>
+                    <span>{errorMessage}</span>
 
-                <td>{inspection.responsible}</td>
-
-                <td>{inspection.date}</td>
-
-                <td>
-                  <span
-                    className={`status-badge ${
-                      statusClasses[inspection.status]
-                    }`}
-                  >
-                    {inspection.status}
-                  </span>
-                </td>
-
-                <td>
-                  {inspection.score !== null ? (
-                    <strong
-                      className={`inspection-score ${getScoreClass(
-                        inspection.score,
-                      )}`}
+                    <button
+                      className="secondary-button"
+                      type="button"
+                      onClick={handleRetry}
                     >
-                      {inspection.score} %
-                    </strong>
-                  ) : (
-                    <span className="inspection-score--empty">—</span>
-                  )}
-                </td>
-
-                <td>
-                  <button
-                    className="table-action"
-                    type="button"
-                    aria-label={`Consulter ${inspection.title}`}
-                  >
-                    <ChevronRight size={19} aria-hidden="true" />
-                  </button>
+                      Réessayer
+                    </button>
+                  </div>
                 </td>
               </tr>
-            ))}
+            ) : inspections.length === 0 ? (
+              <tr>
+                <td colSpan={7}>
+                  <div className="inspection-table-state">
+                    <span>
+                      Aucune inspection enregistrée.
+                    </span>
+
+                    <button
+                      className="primary-button"
+                      type="button"
+                      onClick={() =>
+                        navigate('/inspections/new')
+                      }
+                    >
+                      Planifier une inspection
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ) : (
+              inspections.map((inspection) => (
+                <tr key={inspection.id}>
+                  <td>
+                    <button
+                      className="inspection-name inspection-name--button"
+                      type="button"
+                      onClick={() =>
+                        navigate(
+                          `/inspections/${inspection.id}`,
+                        )
+                      }
+                    >
+                      <strong>{inspection.title}</strong>
+                      <span>{inspection.reference}</span>
+                    </button>
+                  </td>
+
+                  <td>
+                    {inspection.area ??
+                      inspection.site.name}
+                  </td>
+
+                  <td>
+                    {inspection.inspector.firstName}{' '}
+                    {inspection.inspector.lastName}
+                  </td>
+
+                  <td>
+                    {formatDate(inspection.scheduledAt)}
+                  </td>
+
+                  <td>
+                    <span
+                      className={`status-badge ${
+                        statusClasses[inspection.status]
+                      }`}
+                    >
+                      {statusLabels[inspection.status]}
+                    </span>
+                  </td>
+
+                  <td>
+                    {inspection.complianceScore !== null ? (
+                      <strong
+                        className={`inspection-score ${getScoreClass(
+                          inspection.complianceScore,
+                        )}`}
+                      >
+                        {inspection.complianceScore} %
+                      </strong>
+                    ) : (
+                      <span className="inspection-score--empty">
+                        —
+                      </span>
+                    )}
+                  </td>
+
+                  <td>
+                    <button
+                      className="table-action"
+                      type="button"
+                      aria-label={`Consulter ${inspection.title}`}
+                      onClick={() =>
+                        navigate(
+                          `/inspections/${inspection.id}`,
+                        )
+                      }
+                    >
+                      <ChevronRight
+                        size={19}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </td>
+                </tr>
+              ))
+            )}
           </tbody>
         </table>
       </div>
