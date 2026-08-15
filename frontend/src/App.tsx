@@ -1,16 +1,13 @@
 import {
-  ArrowLeft,
-  Construction,
-} from 'lucide-react'
-import {
   BrowserRouter,
-  Link,
   Navigate,
   Outlet,
   Route,
   Routes,
 } from 'react-router'
-
+import { useEffect } from 'react'
+import { fetchApplicationSettings } from './services/settings.service'
+import { applyApplicationTheme } from './utils/theme'
 import { ProtectedRoute } from './components/auth/ProtectedRoute'
 import { Sidebar } from './components/layout/Sidebar'
 import { ScrollToTop } from './components/navigation/ScrollToTop'
@@ -33,59 +30,35 @@ import { NonConformitiesPage } from './pages/NonConformitiesPage'
 import { NonConformityDetailPage } from './pages/NonConformityDetailPage'
 import { NotificationsPage } from './pages/NotificationsPage'
 import { ReportsPage } from './pages/ReportsPage'
+import { SettingsPage } from './pages/SettingsPage'
 import { UsersPage } from './pages/UsersPage'
 
 import './App.css'
-
-interface ModulePlaceholderProps {
-  title: string
-}
-
-const placeholderRoutes = [
-  {
-    path: 'settings',
-    title: 'Paramètres',
-  },
-]
-
-function ModulePlaceholder({
-  title,
-}: ModulePlaceholderProps) {
-  return (
-    <main className="module-placeholder">
-      <div className="module-placeholder__icon">
-        <Construction
-          size={36}
-          aria-hidden="true"
-        />
-      </div>
-
-      <p className="dashboard-card__eyebrow">
-        Module HSE
-      </p>
-
-      <h1>{title}</h1>
-
-      <p>
-        Ce module sera connecté aux données réelles
-        pendant les prochaines étapes du projet.
-      </p>
-
-      <Link
-        className="primary-button"
-        to="/"
-      >
-        <ArrowLeft
-          size={18}
-          aria-hidden="true"
-        />
-        Retour au tableau de bord
-      </Link>
-    </main>
-  )
-}
+import './DarkTheme.css'
 
 function AppLayout() {
+  useEffect(() => {
+    let cancelled = false
+
+    fetchApplicationSettings()
+      .then((settings) => {
+        if (cancelled) {
+          return
+        }
+
+        applyApplicationTheme(
+          settings.darkModeEnabled,
+        )
+      })
+      .catch(() => {
+        // Le thème clair reste le fallback.
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
   return (
     <div className="app-shell">
       <Sidebar />
@@ -205,17 +178,10 @@ function App() {
               element={<NotificationsPage />}
             />
 
-            {placeholderRoutes.map((route) => (
-              <Route
-                key={route.path}
-                path={route.path}
-                element={
-                  <ModulePlaceholder
-                    title={route.title}
-                  />
-                }
-              />
-            ))}
+            <Route
+              path="settings"
+              element={<SettingsPage />}
+            />
 
             <Route
               path="*"

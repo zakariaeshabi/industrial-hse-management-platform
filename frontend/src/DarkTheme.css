@@ -1,0 +1,891 @@
+/* =========================================================
+   JFC2 HSE — PROFESSIONAL DARK THEME
+   ========================================================= */
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --dt-bg: #061511;
+  --dt-bg-soft: #091c18;
+
+  --dt-surface: #0d241f;
+  --dt-surface-2: #123029;
+  --dt-surface-3: #173a32;
+
+  --dt-border: #294a42;
+  --dt-border-strong: #365f55;
+
+  --dt-text: #f3faf8;
+  --dt-text-2: #c0d5d0;
+  --dt-text-3: #8eaaa3;
+
+  --dt-accent: #55cdbc;
+  --dt-accent-strong: #15998a;
+
+  --dt-success: #58d091;
+  --dt-danger: #ff7772;
+  --dt-warning: #f4ba4f;
+
+  --dt-shadow:
+    0 18px 40px rgb(0 0 0 / 22%);
+}
+
+/* =========================================================
+   ROOT
+   ========================================================= */
+
+html[data-theme='dark'],
+html[data-theme='dark'] body,
+html[data-theme='dark'] #root {
+  background: var(--dt-bg);
+  color: var(--dt-text);
+}
+
+html[data-theme='dark'] .app-shell,
+html[data-theme='dark'] .app-shell__content {
+  background: var(--dt-bg) !important;
+  color: var(--dt-text);
+}
+
+html[data-theme='dark'] .app-shell__content > main {
+  background-color: var(--dt-bg) !important;
+  background-image: none !important;
+}
+
+/* =========================================================
+   GLOBAL TYPOGRAPHY
+   ========================================================= */
+
+html[data-theme='dark']
+  .app-shell__content
+  :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--dt-text) !important;
+}
+
+html[data-theme='dark']
+  .app-shell__content
+  :is(
+    [class*='subtitle'],
+    [class*='description']
+  ) {
+  color: var(--dt-text-2) !important;
+}
+
+/* =========================================================
+   FORM CONTROLS
+   ========================================================= */
+
+html[data-theme='dark']
+  .app-shell__content
+  :is(input, textarea, select) {
+  background: var(--dt-bg-soft) !important;
+  border-color: var(--dt-border) !important;
+  color: var(--dt-text) !important;
+}
+
+html[data-theme='dark']
+  .app-shell__content
+  input::placeholder,
+html[data-theme='dark']
+  .app-shell__content
+  textarea::placeholder {
+  color: var(--dt-text-3) !important;
+}
+
+html[data-theme='dark']
+  .app-shell__content
+  :is(input, textarea, select):focus {
+  border-color: var(--dt-accent) !important;
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgb(85 205 188 / 12%) !important;
+}
+
+html[data-theme='dark']
+  .app-shell__content
+  select option {
+  background: var(--dt-surface);
+  color: var(--dt-text);
+}
+
+/* =========================================================
+   DASHBOARD
+   ========================================================= */
+
+html[data-theme='dark'] .dashboard {
+  background: var(--dt-bg) !important;
+  background-image: none !important;
+}
+
+html[data-theme='dark'] .kpi-card,
+html[data-theme='dark'] .dashboard-card {
+  background: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+  color: var(--dt-text);
+  box-shadow: var(--dt-shadow) !important;
+}
+
+html[data-theme='dark']
+  .dashboard-card__header {
+  background: transparent !important;
+}
+
+html[data-theme='dark']
+  .inspection-table th {
+  background: var(--dt-surface-3) !important;
+  color: var(--dt-text-2) !important;
+}
+
+html[data-theme='dark']
+  .inspection-table td {
+  background: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+  color: var(--dt-text-2) !important;
+}
+
+html[data-theme='dark']
+  .inspection-table td strong {
+  color: var(--dt-text) !important;
+}
+
+/* =========================================================
+   CHECKLISTS
+   ========================================================= */
+
+html[data-theme='dark'] .checklists-page {
+  background: var(--dt-bg) !important;
+}
+
+html[data-theme='dark']
+  .checklists-toolbar,
+html[data-theme='dark']
+  .checklists-table-card {
+  background: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+  box-shadow: var(--dt-shadow);
+}
+
+html[data-theme='dark']
+  .checklists-search {
+  background: var(--dt-bg-soft) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-theme='dark']
+  .checklists-search input {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme='dark']
+  .checklists-table-card__header {
+  background: var(--dt-surface-2) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-theme='dark']
+  .checklists-table thead th {
+  background: var(--dt-surface-3) !important;
+  color: var(--dt-text-2) !important;
+}
+
+html[data-theme='dark']
+  .checklists-table tbody tr,
+html[data-theme='dark']
+  .checklists-table tbody td {
+  background: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-theme='dark']
+  .checklists-table td {
+  color: var(--dt-text-2) !important;
+}
+
+html[data-theme='dark']
+  .checklists-table td strong,
+html[data-theme='dark']
+  .checklist-identity strong {
+  color: var(--dt-text) !important;
+}
+
+html[data-theme='dark']
+  .checklist-identity p {
+  color: var(--dt-text-3) !important;
+}
+
+html[data-theme='dark']
+  .checklists-pagination {
+  background: var(--dt-surface-2) !important;
+  border-color: var(--dt-border) !important;
+}
+
+/* =========================================================
+   INSPECTIONS LIST
+   ========================================================= */
+
+html[data-theme='dark'] .inspections-page {
+  background: var(--dt-bg) !important;
+}
+
+html[data-theme='dark']
+  .inspections-toolbar,
+html[data-theme='dark']
+  .inspections-table-card {
+  background: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+  box-shadow: var(--dt-shadow);
+}
+
+html[data-theme='dark']
+  .inspections-search {
+  background: var(--dt-bg-soft) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-theme='dark']
+  .inspections-search input {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme='dark']
+  .inspections-table-card__header {
+  background: var(--dt-surface-2) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-theme='dark']
+  .inspections-table thead th {
+  background: var(--dt-surface-3) !important;
+  color: var(--dt-text-2) !important;
+}
+
+html[data-theme='dark']
+  .inspections-table tbody tr,
+html[data-theme='dark']
+  .inspections-table tbody td {
+  background: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-theme='dark']
+  .inspections-table td {
+  color: var(--dt-text-2) !important;
+}
+
+html[data-theme='dark']
+  .inspections-table td strong {
+  color: var(--dt-text) !important;
+}
+
+html[data-theme='dark']
+  .inspections-pagination {
+  background: var(--dt-surface-2) !important;
+  border-color: var(--dt-border) !important;
+}
+
+/* =========================================================
+   INSPECTION DETAIL
+   ========================================================= */
+
+html[data-theme='dark']
+  .inspection-detail-page {
+  background: var(--dt-bg) !important;
+  background-image: none !important;
+}
+
+html[data-theme='dark']
+  .inspection-detail-header {
+  background: transparent !important;
+}
+
+html[data-theme='dark']
+  .inspection-detail-header h1 {
+  color: var(--dt-text) !important;
+}
+
+html[data-theme='dark']
+  .inspection-detail-reference {
+  color: var(--dt-accent) !important;
+}
+
+html[data-theme='dark']
+  .inspection-detail-description {
+  color: var(--dt-text-2) !important;
+}
+
+/* Summary */
+
+html[data-theme='dark']
+  .inspection-detail-card {
+  background: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+  box-shadow: var(--dt-shadow);
+}
+
+html[data-theme='dark']
+  .inspection-detail-card p {
+  color: var(--dt-text-3) !important;
+}
+
+html[data-theme='dark']
+  .inspection-detail-card strong {
+  color: var(--dt-text) !important;
+}
+
+html[data-theme='dark']
+  .inspection-detail-card span {
+  color: var(--dt-text-2) !important;
+}
+
+/* Panels */
+
+html[data-theme='dark']
+  .inspection-detail-panel {
+  background: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+  box-shadow: var(--dt-shadow);
+}
+
+html[data-theme='dark']
+  .inspection-detail-panel__heading h2 {
+  color: var(--dt-text) !important;
+}
+
+html[data-theme='dark']
+  .inspection-detail-panel__heading p {
+  color: var(--dt-text-2) !important;
+}
+
+html[data-theme='dark']
+  .inspection-detail-list dt {
+  color: var(--dt-text-3) !important;
+}
+
+html[data-theme='dark']
+  .inspection-detail-list dd {
+  color: var(--dt-text) !important;
+}
+
+/* Questions container */
+
+html[data-theme='dark']
+  .inspection-questions {
+  background: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+  box-shadow: var(--dt-shadow);
+}
+
+html[data-theme='dark']
+  .inspection-questions__header {
+  background: var(--dt-surface-2) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-theme='dark']
+  .inspection-questions__header p {
+  color: var(--dt-accent) !important;
+}
+
+html[data-theme='dark']
+  .inspection-questions__header h2 {
+  color: var(--dt-text) !important;
+}
+
+/*
+  Une question est un bloc sombre.
+  Le composant réel utilise bien la classe inspection-question.
+*/
+
+html[data-theme='dark']
+  .inspection-question {
+  background: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-theme='dark']
+  .inspection-question:hover {
+  background: var(--dt-surface-2) !important;
+}
+
+html[data-theme='dark']
+  .inspection-question__number {
+  background: var(--dt-surface-3) !important;
+  border: 1px solid var(--dt-border-strong);
+  color: var(--dt-accent) !important;
+}
+
+html[data-theme='dark']
+  .inspection-question__heading p {
+  color: var(--dt-accent) !important;
+}
+
+html[data-theme='dark']
+  .inspection-question__heading h3 {
+  color: var(--dt-text) !important;
+}
+
+html[data-theme='dark']
+  .inspection-question__help {
+  color: var(--dt-text-2) !important;
+}
+
+/* =========================================================
+   IMPORTANT — RÉPONSE INSPECTION
+   C'est le bloc blanc visible sur ta capture.
+   ========================================================= */
+
+html[data-theme='dark']
+  .inspection-question__answer {
+  background: #0a1f1a !important;
+  border: 1px solid var(--dt-border) !important;
+  border-left: 4px solid var(--dt-border-strong) !important;
+  color: var(--dt-text-2) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme='dark']
+  .inspection-question__answer--saved {
+  background: #0c2821 !important;
+  border-color: #276b5d !important;
+  border-left-color: var(--dt-success) !important;
+}
+
+html[data-theme='dark']
+  .inspection-question__answer strong {
+  color: var(--dt-text-3) !important;
+}
+
+html[data-theme='dark']
+  .inspection-question__answer span {
+  color: var(--dt-text) !important;
+}
+
+html[data-theme='dark']
+  .inspection-question__answer small {
+  color: var(--dt-text-2) !important;
+}
+
+/* Completion */
+
+html[data-theme='dark']
+  .inspection-detail-completion {
+  background: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+  box-shadow: var(--dt-shadow);
+}
+
+html[data-theme='dark']
+  .inspection-detail-completion h2,
+html[data-theme='dark']
+  .inspection-detail-completion strong {
+  color: var(--dt-text) !important;
+}
+
+html[data-theme='dark']
+  .inspection-detail-completion p {
+  color: var(--dt-text-2) !important;
+}
+
+/* =========================================================
+   INCIDENTS
+   ========================================================= */
+
+html[data-theme='dark'] .incidents-page {
+  background: var(--dt-bg) !important;
+}
+
+html[data-theme='dark']
+  .incidents-toolbar,
+html[data-theme='dark']
+  .incidents-panel {
+  background: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-theme='dark']
+  .incidents-panel__header {
+  background: var(--dt-surface-2) !important;
+}
+
+html[data-theme='dark']
+  .incident-card {
+  background: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-theme='dark']
+  .incident-card:hover {
+  background: var(--dt-surface-2) !important;
+}
+
+html[data-theme='dark']
+  .incident-card h3,
+html[data-theme='dark']
+  .incident-card strong {
+  color: var(--dt-text) !important;
+}
+
+html[data-theme='dark']
+  .incident-card p,
+html[data-theme='dark']
+  .incident-card small,
+html[data-theme='dark']
+  .incident-card span {
+  color: var(--dt-text-2);
+}
+
+html[data-theme='dark']
+  .incidents-pagination {
+  background: var(--dt-surface-2) !important;
+}
+
+/* =========================================================
+   NON-CONFORMITIES
+   ========================================================= */
+
+html[data-theme='dark']
+  .non-conformities-page {
+  background: var(--dt-bg) !important;
+}
+
+html[data-theme='dark']
+  .non-conformities-toolbar,
+html[data-theme='dark']
+  .non-conformities-panel {
+  background: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-theme='dark']
+  .non-conformity-card {
+  background: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-theme='dark']
+  .non-conformity-card h3,
+html[data-theme='dark']
+  .non-conformity-card strong {
+  color: var(--dt-text) !important;
+}
+
+html[data-theme='dark']
+  .non-conformity-card p,
+html[data-theme='dark']
+  .non-conformity-card small {
+  color: var(--dt-text-2) !important;
+}
+
+/* =========================================================
+   CORRECTIVE ACTIONS
+   ========================================================= */
+
+html[data-theme='dark']
+  .corrective-actions-page {
+  background: var(--dt-bg) !important;
+}
+
+html[data-theme='dark']
+  .corrective-actions-toolbar,
+html[data-theme='dark']
+  .corrective-actions-panel {
+  background: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-theme='dark']
+  .corrective-action-card {
+  background: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-theme='dark']
+  .corrective-action-card h3,
+html[data-theme='dark']
+  .corrective-action-card strong {
+  color: var(--dt-text) !important;
+}
+
+html[data-theme='dark']
+  .corrective-action-card p,
+html[data-theme='dark']
+  .corrective-action-card span {
+  color: var(--dt-text-2);
+}
+
+/* =========================================================
+   REPORTS
+   ========================================================= */
+
+html[data-theme='dark'] .reports-page {
+  background: var(--dt-bg) !important;
+}
+
+html[data-theme='dark']
+  .reports-filter-card,
+html[data-theme='dark']
+  .reports-chart-card,
+html[data-theme='dark']
+  .reports-table-card,
+html[data-theme='dark']
+  .reports-kpi {
+  background: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-theme='dark']
+  .reports-kpi strong {
+  color: var(--dt-text) !important;
+}
+
+html[data-theme='dark']
+  .reports-kpi span,
+html[data-theme='dark']
+  .reports-kpi small {
+  color: var(--dt-text-2) !important;
+}
+
+/* =========================================================
+   USERS
+   ========================================================= */
+
+html[data-theme='dark'] .users-page {
+  background: var(--dt-bg) !important;
+}
+
+html[data-theme='dark']
+  .users-toolbar,
+html[data-theme='dark']
+  .users-panel {
+  background: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-theme='dark']
+  .users-search {
+  background: var(--dt-bg-soft) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-theme='dark']
+  .users-search input {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme='dark']
+  .users-table thead th {
+  background: var(--dt-surface-3) !important;
+  color: var(--dt-text-2) !important;
+}
+
+html[data-theme='dark']
+  .users-table tbody tr,
+html[data-theme='dark']
+  .users-table tbody td {
+  background: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-theme='dark']
+  .users-table td {
+  color: var(--dt-text-2) !important;
+}
+
+html[data-theme='dark']
+  .users-table td strong {
+  color: var(--dt-text) !important;
+}
+
+html[data-theme='dark']
+  .users-pagination {
+  background: var(--dt-surface-2) !important;
+}
+
+/* =========================================================
+   SETTINGS
+   ========================================================= */
+
+html[data-theme='dark'] .settings-page {
+  background: var(--dt-bg) !important;
+}
+
+html[data-theme='dark']
+  .settings-tabs,
+html[data-theme='dark']
+  .settings-card,
+html[data-theme='dark']
+  .settings-summary article,
+html[data-theme='dark']
+  .settings-reference-editor,
+html[data-theme='dark']
+  .settings-subsection {
+  background: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-theme='dark']
+  .settings-card > header {
+  background: var(--dt-surface-2) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-theme='dark']
+  .settings-reference-list > article {
+  background: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-theme='dark']
+  .settings-reference-list strong {
+  color: var(--dt-text) !important;
+}
+
+html[data-theme='dark']
+  .settings-reference-list p {
+  color: var(--dt-text-2) !important;
+}
+
+/* Checkbox rows */
+
+html[data-theme='dark']
+  .settings-card
+  label:has(input[type='checkbox']) {
+  background: var(--dt-surface-2) !important;
+  border-color: var(--dt-border) !important;
+  color: var(--dt-text) !important;
+}
+
+/* =========================================================
+   CREATE / DETAIL PAGES
+   ========================================================= */
+
+html[data-theme='dark']
+  main[class*='create-'],
+html[data-theme='dark']
+  main[class*='detail-page'] {
+  background: var(--dt-bg) !important;
+  background-image: none !important;
+}
+
+/*
+  Les formulaires principaux deviennent sombres,
+  sans toucher aux badges de statut.
+*/
+
+html[data-theme='dark']
+  main[class*='create-']
+  form,
+html[data-theme='dark']
+  main[class*='create-']
+  section[class*='form'],
+html[data-theme='dark']
+  main[class*='create-']
+  article[class*='form'] {
+  background: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+}
+
+/* =========================================================
+   STANDARD SECONDARY BUTTONS
+   ========================================================= */
+
+html[data-theme='dark']
+  :is(
+    .users-refresh-button,
+    .users-reset-button,
+    .checklists-refresh-button,
+    .inspections-refresh-button,
+    .inspection-detail-refresh
+  ) {
+  background: var(--dt-surface-2) !important;
+  color: var(--dt-text-2) !important;
+  border-color: var(--dt-border) !important;
+}
+
+html[data-theme='dark']
+  :is(
+    .users-refresh-button,
+    .users-reset-button,
+    .checklists-refresh-button,
+    .inspections-refresh-button,
+    .inspection-detail-refresh
+  ):hover:not(:disabled) {
+  background: var(--dt-surface-3) !important;
+  color: var(--dt-text) !important;
+}
+
+/* =========================================================
+   DISABLED BUTTONS
+   ========================================================= */
+
+html[data-theme='dark']
+  .app-shell__content button:disabled {
+  filter: saturate(0.7);
+  opacity: 0.55;
+}
+
+/* =========================================================
+   RECHARTS
+   ========================================================= */
+
+html[data-theme='dark']
+  .recharts-cartesian-grid line {
+  stroke: #29483f !important;
+}
+
+html[data-theme='dark']
+  .recharts-text {
+  fill: var(--dt-text-2) !important;
+}
+
+html[data-theme='dark']
+  .recharts-default-tooltip {
+  background: var(--dt-surface-3) !important;
+  border-color: var(--dt-border) !important;
+  color: var(--dt-text) !important;
+}
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+html[data-theme='dark'] {
+  scrollbar-color:
+    #39645a
+    var(--dt-bg);
+}
+
+html[data-theme='dark']
+  ::-webkit-scrollbar-track {
+  background: var(--dt-bg);
+}
+
+html[data-theme='dark']
+  ::-webkit-scrollbar-thumb {
+  background: #355f55;
+  border: 2px solid var(--dt-bg);
+  border-radius: 999px;
+}
+
+/* =========================================================
+   TRANSITIONS
+   ========================================================= */
+
+body,
+.app-shell,
+.app-shell__content,
+.app-shell__content main,
+.app-shell__content input,
+.app-shell__content textarea,
+.app-shell__content select {
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}

@@ -10,6 +10,7 @@ import { nonConformityRouter } from './routes/non-conformity.routes'
 import { env } from './config/env'
 import { correctiveActionRouter } from './routes/corrective-action.routes'
 import { reportRouter } from './routes/report.routes'
+import { settingsRouter } from './routes/settings.routes'
 import {
   errorHandler,
   notFoundHandler,
@@ -84,6 +85,10 @@ app.use(
 app.use(
   '/api/v1/reports',
   reportRouter,
+)
+app.use(
+  '/api/v1/settings',
+  settingsRouter,
 )
 // Ces gestionnaires doivent toujours rester à la fin.
 app.use(notFoundHandler)
