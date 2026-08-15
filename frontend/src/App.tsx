@@ -10,7 +10,7 @@ import {
   Route,
   Routes,
 } from 'react-router'
-import { CreateCorrectiveActionPage } from './pages/CreateCorrectiveActionPage'
+
 import { ProtectedRoute } from './components/auth/ProtectedRoute'
 import { Sidebar } from './components/layout/Sidebar'
 import { ChecklistDetailPage } from './pages/ChecklistDetailPage'
@@ -18,6 +18,7 @@ import { ChecklistsPage } from './pages/ChecklistsPage'
 import { CorrectiveActionDetailPage } from './pages/CorrectiveActionDetailPage'
 import { CorrectiveActionsPage } from './pages/CorrectiveActionsPage'
 import { CreateChecklistPage } from './pages/CreateChecklistPage'
+import { CreateCorrectiveActionPage } from './pages/CreateCorrectiveActionPage'
 import { CreateIncidentPage } from './pages/CreateIncidentPage'
 import { CreateInspectionPage } from './pages/CreateInspectionPage'
 import { CreateNonConformityPage } from './pages/CreateNonConformityPage'
@@ -29,6 +30,7 @@ import { LoginPage } from './pages/LoginPage'
 import { NonConformitiesPage } from './pages/NonConformitiesPage'
 import { NonConformityDetailPage } from './pages/NonConformityDetailPage'
 import { NotificationsPage } from './pages/NotificationsPage'
+import { ReportsPage } from './pages/ReportsPage'
 
 import './App.css'
 
@@ -37,10 +39,6 @@ interface ModulePlaceholderProps {
 }
 
 const placeholderRoutes = [
-  {
-    path: 'reports',
-    title: 'Rapports et exports',
-  },
   {
     path: 'users',
     title: 'Gestion des utilisateurs',
@@ -172,24 +170,29 @@ function App() {
               element={<NonConformityDetailPage />}
             />
 
-           <Route
-  path="corrective-actions"
-  element={<CorrectiveActionsPage />}
-/>
+            <Route
+              path="corrective-actions"
+              element={<CorrectiveActionsPage />}
+            />
 
-<Route
-  path="corrective-actions/new"
-  element={<CreateCorrectiveActionPage />}
-/>
+            <Route
+              path="corrective-actions/new"
+              element={<CreateCorrectiveActionPage />}
+            />
 
-<Route
-  path="corrective-actions/:correctiveActionId"
-  element={<CorrectiveActionDetailPage />}
-/>
+            <Route
+              path="corrective-actions/:correctiveActionId"
+              element={<CorrectiveActionDetailPage />}
+            />
 
             <Route
               path="notifications"
               element={<NotificationsPage />}
+            />
+
+            <Route
+              path="reports"
+              element={<ReportsPage />}
             />
 
             {placeholderRoutes.map((route) => (
