@@ -62,3 +62,18 @@ export async function fetchNonConformityDetail(
 
   return response.data.data.nonConformity
 }
+
+export interface CloseNonConformityInput {
+  rootCause: string
+  closureComment: string
+}
+
+export async function closeNonConformity(
+  nonConformityId: number,
+  input: CloseNonConformityInput,
+): Promise<void> {
+  await api.patch(
+    `/non-conformities/${nonConformityId}/close`,
+    input,
+  )
+}
